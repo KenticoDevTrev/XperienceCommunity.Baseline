@@ -5,9 +5,9 @@ VisualStudioVersion = 17.1.32210.238
 MinimumVisualStudioVersion = 15.0.26124.0
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Core", "Core", "{AEA84302-1508-420C-85C3-E0AF8016CBB5}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Core.Generic", "Core\Core.RCL\Core.Generic.csproj", "{EB5B30EC-BA9C-4909-8416-60BF9C6C375C}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Core.Generic", "Core\Core.Generic\Core.Generic.csproj", "{EB5B30EC-BA9C-4909-8416-60BF9C6C375C}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Core.Generic.Models", "Core\Core.Models\Core.Generic.Models.csproj", "{227F2495-3FD6-44D1-84CC-95643914BCEC}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Core.Generic.Models", "Core\Core.Generic.Models\Core.Generic.Models.csproj", "{227F2495-3FD6-44D1-84CC-95643914BCEC}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Navigation", "Navigation", "{389F825B-1B60-4DB6-91D7-DD3AEAF4B7CD}"
 EndProject
@@ -60,7 +60,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 		Directory.Build.targets = Directory.Build.targets
 	EndProjectSection
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Core.Xperience", "Core\Core.RCL.Xperience\Core.Xperience.csproj", "{0808A36B-FDFA-4485-8981-DF3FF4F943CE}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Core.Xperience", "Core\Core.Xperience\Core.Xperience.csproj", "{0808A36B-FDFA-4485-8981-DF3FF4F943CE}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Navigation.XperienceModels.Xperience", "Navigation\Navigation.XperienceModels.Xperience\Navigation.XperienceModels.Xperience.csproj", "{55805D21-09D8-4E52-A704-F7126DFD03A4}"
 EndProject
