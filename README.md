@@ -56,6 +56,8 @@ The Project structure greatly simplified in V3, since we no longer needed to sup
 
 ```
 
+Also remove any `using Core.Interfaces` as this was replaced with the more common `using Core.Models`
+
 Because of the simplified structure as well, you should only need to install 1-2 nuget packages:
 
 **XperienceCommunity.Baseline.[Foo].Xperience** On whichever project inherits the `Kentico.Xperience.WebApp` Nuget Package
