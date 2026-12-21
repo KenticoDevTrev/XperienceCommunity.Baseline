@@ -31,7 +31,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<ProjectReference Include="..\Core.RCL\Core.Generic.csproj" />
+	  <ProjectReference Include="..\Core.Generic\Core.Generic.csproj" />
 	</ItemGroup>
 
 </Project>
