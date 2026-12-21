@@ -23,7 +23,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\Core.Xperience.Admin\Core.Xperience.Admin.csproj" />
+    <ProjectReference Include="..\..\Core\Core.Xperience.Admin\Core.Xperience.Admin.csproj" />
     <ProjectReference Include="..\Account.Xperience\Account.Xperience.csproj" />
   </ItemGroup>
 
