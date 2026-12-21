@@ -10,7 +10,7 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<ProjectReference Include="..\..\Core\Core.Models\Core.Models.csproj" />
+		<ProjectReference Include="..\..\Core\Core.Models\Core.Generic.Models.csproj" />
 	</ItemGroup>
 
 </Project>

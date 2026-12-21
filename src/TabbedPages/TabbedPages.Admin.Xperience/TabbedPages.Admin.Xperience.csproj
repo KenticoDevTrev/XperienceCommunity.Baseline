@@ -18,7 +18,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\Core\Core.Admin.Xperience\Core.Admin.Xperience.csproj" />
     <ProjectReference Include="..\TabbedPages.Library.Xperience\TabbedPages.Library.Xperience.csproj" />
   </ItemGroup>
 

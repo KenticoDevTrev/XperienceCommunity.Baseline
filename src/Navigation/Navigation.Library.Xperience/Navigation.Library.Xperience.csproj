@@ -23,7 +23,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\Core\Core.Library.Xperience\Core.Library.Xperience.csproj" />
     <ProjectReference Include="..\Navigation.Library\Navigation.Library.csproj" />
     <ProjectReference Include="..\Navigation.XperienceModels.Xperience\Navigation.XperienceModels.Xperience.csproj" />
   </ItemGroup>

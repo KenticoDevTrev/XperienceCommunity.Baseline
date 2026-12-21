@@ -16,7 +16,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\Core\Core.RCL\Core.RCL.csproj" />
+    <ProjectReference Include="..\..\Core\Core.RCL\Core.Generic.csproj" />
     <ProjectReference Include="..\Localization.Library\Localization.Library.csproj" />
     <ProjectReference Include="..\Localization.Models\Localization.Models.csproj" />
   </ItemGroup>

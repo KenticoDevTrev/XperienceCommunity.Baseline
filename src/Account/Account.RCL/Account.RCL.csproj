@@ -22,9 +22,13 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<ProjectReference Include="..\..\Core\Core.RCL\Core.RCL.csproj" />
+		<ProjectReference Include="..\..\Core\Core.RCL\Core.Generic.csproj" />
 		<ProjectReference Include="..\Account.Library\Account.Library.csproj" />
 		<ProjectReference Include="..\Account.Models\Account.Models.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Folder Include="Features\" />
 	</ItemGroup>
 
 

@@ -4,7 +4,6 @@ using Core.Services.Implementation;
 using Core.Services;
 using Core.Services.Implementations;
 using Microsoft.Extensions.DependencyInjection;
-using Core.Interfaces;
 using Core.Models;
 using MVCCaching;
 using XperienceCommunity.ChannelSettings.Configuration;
@@ -20,6 +19,7 @@ using XperienceCommunity.ImageProcessing;
 using MVC.Middleware;
 using Core.Middleware;
 using XperienceCommunity.ImageProcessing.Options;
+using CookieLevel = Kentico.Web.Mvc.CookieLevel;
 
 #pragma warning disable IDE0130 // Namespace does not match folder structure
 namespace Core

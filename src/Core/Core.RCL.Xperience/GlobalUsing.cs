@@ -1,1 +1,12 @@
-﻿
+﻿global using Core.Models;
+global using Core.Repositories;
+global using Core.Services;
+global using Core.Enums;
+global using CMS.Helpers;
+global using CMS.ContentEngine;
+global using CMS.DataEngine;
+global using CSharpFunctionalExtensions;
+global using MVCCaching;
+global using XperienceCommunity.QueryExtensions.Objects;
+global using XperienceCommunity.QueryExtensions.Collections;
+global using XperienceCommunity.QueryExtensions.ContentItems;

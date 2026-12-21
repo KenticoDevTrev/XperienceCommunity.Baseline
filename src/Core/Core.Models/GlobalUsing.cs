@@ -9,5 +9,4 @@ global using Core.Repositories;
 global using Core.Services;
 global using Core.Models;
 global using Core.Enums;
-global using Core.Interfaces;
 global using MVCCaching;

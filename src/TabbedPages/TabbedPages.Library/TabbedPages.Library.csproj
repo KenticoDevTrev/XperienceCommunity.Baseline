@@ -9,7 +9,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\Core\Core.Library\Core.Library.csproj" />
     <ProjectReference Include="..\TabbedPages.Models\TabbedPages.Models.csproj" />
   </ItemGroup>
 </Project>

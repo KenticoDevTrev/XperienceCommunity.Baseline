@@ -15,9 +15,8 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<ProjectReference Include="..\..\Core\Core.Library\Core.Library.csproj" />
-		<ProjectReference Include="..\..\Core\Core.Models\Core.Models.csproj" />
-		<ProjectReference Include="..\..\Core\Core.RCL\Core.RCL.csproj" />
+		<ProjectReference Include="..\..\Core\Core.Models\Core.Generic.Models.csproj" />
+		<ProjectReference Include="..\..\Core\Core.RCL\Core.Generic.csproj" />
 		<ProjectReference Include="..\Search.Library\Search.Library.csproj" />
 	</ItemGroup>
 

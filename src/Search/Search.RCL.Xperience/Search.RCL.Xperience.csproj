@@ -24,7 +24,7 @@
   </ItemGroup>
   
   <ItemGroup>
-    <ProjectReference Include="..\..\Core\Core.RCL.Xperience\Core.RCL.Xperience.csproj" />
+    <ProjectReference Include="..\..\Core\Core.Xperience\Core.Xperience.csproj" />
     <ProjectReference Include="..\Search.Library.Xperience\Search.Library.Xperience.csproj" />
     <ProjectReference Include="..\Search.RCL\Search.RCL.csproj" />
   </ItemGroup>
