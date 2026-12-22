@@ -9,7 +9,7 @@ Core Systems, Tools, and Structure to ensure a superior Kentico Website that's e
 
 **[View Installation Instructions and Starting Site Setup for KX13 (version 2)](documentation/site/site-kx13-setup.md)**
 
-Special thanks to my previous employer [Heartland Business Systems](https://www.hbs.net) who supported me as I created this baseline, adding things we all learned on projects into this (and other repositories) and allowing me to give them away to the Kentico Community. If you need a kentico partner to implement a Baseline project, I would definitely get in touch with them.
+Special thanks to my previous employer [Heartland Business Systems](https://www.hbs.net) who supported me as I created this baseline, adding things we all learned on projects into this (and other repositories) and allowing me to give them away to the Kentico Community. If you need a Kentico partner to implement a Baseline project, I would definitely get in touch with them.
 
 Also thanks to my other previous employer [Movement Mortgage](https://www.movement.com) who shares my desire to serve and bless others, and allowed me to get the Version 2 up that got things prepared for the Xperience by Kentico implementation.
 
@@ -31,47 +31,15 @@ Later it morphed into a structure that would make it easy for Kentico Xperience 
 
 I was able to implement it in Xperience by Kentico (v2.3.0), which now provides a great turn-key solution for people looking to use Xperience by Kentico.  This has been updated through v2.11.2 (Refresh 31)
 
-As Xperience continued to improve and create built in resources, and as Kentico 13 officially sunsetted, a final version 3 is now being worked on which is for Xperience by Kentico Only.
+In Dec 2026, Version 3 remove the Kentico Xperience 13 support and simplified the structure and moved to .net 10.
 
 ### Upgrading from v2
 
-The Project structure greatly simplified in V3, since we no longer needed to support a Dual Platform (KX13 and Xperience by Kentico).  Since the Project Name and dll has changed, please make sure to update your @addTagHelpers as below:
+[Please see the Version 3 Upgrade Doc](Version3ChangeLogAndMigration.md)
 
-```
+### Final Baseline v3
 
-@addTagHelper *, XperienceCommunity.Baseline.Core.RCL => @addTagHelper *, XperienceCommunity.Baseline.Core.Generic
-@addTagHelper *, XperienceCommunity.Baseline.Core.Xperience => @addTagHelper *, XperienceCommunity.Baseline.Core.Xperience
-
-@addTagHelper *, XperienceCommunity.Baseline.Search.RCL => @addTagHelper *, XperienceCommunity.Baseline.Search.Xperience.Generic
-@addTagHelper *, XperienceCommunity.Baseline.Search.RCL.Xperience => @addTagHelper *, XperienceCommunity.Baseline.Search.Xperience.Generic
-
-@addTagHelper *, XperienceCommunity.Baseline.Navigation.RCL => @addTagHelper *, XperienceCommunity.Baseline.Navigation.Generic
-@addTagHelper *, XperienceCommunity.Baseline.Navigation.RCL.Xperience => @addTagHelper *, XperienceCommunity.Baseline.Navigation.Xperience
-
-@addTagHelper *, XperienceCommunity.Baseline.Account.RCL => @addTagHelper *, XperienceCommunity.Baseline.Account.Generic
-@addTagHelper *, XperienceCommunity.Baseline.Account.RCL.Xperience => @addTagHelper *, XperienceCommunity.Baseline.Account.Xperience
-
-@addTagHelper *, XperienceCommunity.Baseline.TabbedPages.RCL => Removed
-@addTagHelper *, XperienceCommunity.Baseline.TabbedPages.RCL.Xperience => @addTagHelper *, XperienceCommunity.Baseline.TabbedPages.Xperience
-
-```
-
-Also remove any `using Core.Interfaces` as this was replaced with the more common `using Core.Models`
-
-Because of the simplified structure as well, you should only need to install 1-2 nuget packages:
-
-**XperienceCommunity.Baseline.[Foo].Xperience** On whichever project inherits the `Kentico.Xperience.WebApp` Nuget Package
-**XperienceCommunity.Baseline.[Foo].Xperience.Admin** On whichever project inherits the `Kentico.Xperience.Admin` NugetPackage (if the package HAS an admin).
-
-Since the Admin package always inherits from it's **XperienceCommunity.Baseline.[Foo].Xperience** package, you can optionally just install the Admin package if there is one, otherwise just install the normal one.
-
-There are optional Agnostic **XperienceCommunity.Baseline.[Foo].Generic** and **XperienceCommunity.Baseline.[Foo].Generic.Models** packages if you have kentico agnostic libraries, or if you want to use these for non-Xperience projects.
-
-Then, check for any build errors as Obsoleted methods will be removed, and some features may be gone as they are replaced with Xperience Native Functionality.
-
-### Final Baseline v2 - Future v3
-
-Version 2.10 is the final version of the Baseline that features "Dual Support" for Kentico Xperience 13 and Xperience by Kentico.  In 2026, we plan on creating a brand new Baseline that will be Xperience Only, and will focus on leveraging all the new Xperience Features without all the complex Project Structure / Hacks / "Kentico Agnostic" projects since people will no longer are developing on Kentico Xperience 13 (or at least shouldn't be).  Version 3 will also be built in .net 10.
+Version 3 is probably the final version of the Baseline.  I'll try to handle any bugs, but at this point most bugs have been resolved, and you can easily copy either pieces or the entire project into your own solution.  I'll do my best to update the version if there are breaking refreshes, but structurally there shouldn't be any additions or updates beyond this.
 
 ### Documentation
 
@@ -84,6 +52,8 @@ Documentation is my next goal, I'll be focusing on the Xperience by Kentico at t
 As each refresh is launched, the baseline is being updated to the latest Xperience Refresh.  Below is a table of the Baseline version to the Refresh
 
 Baseline => Xperience
+- v3.1.* => 32.0.2
+- v3.0.* => 32.0.2
 - v2.11 => 31.1.2
 - v2.10 => 31.0.0
 - v2.9 => 30.6.3
@@ -94,6 +64,9 @@ Baseline => Xperience
 - v2.4 => 30.1.0
 - v2.3 => 30.0.0
 
+## Version: 3.0 (Dec 22, 2026)
+
+Revamped to remove KX13 logic.  Updated to 32.0.2, and .Net 10.  Removed obsolete tags.
 
 ## Version: 2.11 (June 20, 2026)
 
