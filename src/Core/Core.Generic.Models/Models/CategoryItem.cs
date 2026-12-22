@@ -2,16 +2,6 @@
 {
     public record CategoryItem : IObjectIdentifiable
     {
-        [Obsolete("Use other constructor, if KX13 then set the categoryTypeID to the CategoryParentID, and optionally also set the CategoryParentID")]
-        public CategoryItem(int categoryID, Guid categoryGuid, string categoryName, int categoryParentID, string categoryDisplayName)
-        {
-            CategoryID = categoryID;
-            CategoryGuid = categoryGuid;
-            CategoryName = categoryName;
-            CategoryParentID = categoryParentID;
-            CategoryTypeID = categoryParentID;
-            CategoryDisplayName = categoryDisplayName;
-        }
 
         public CategoryItem(int categoryID, Guid categoryGuid, string categoryName, string categoryDisplayName, int categoryTypeID, int? categoryParentID = null)
         {

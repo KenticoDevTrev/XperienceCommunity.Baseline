@@ -34,8 +34,6 @@ namespace Account.Services.Implementations
         private readonly SystemEmailOptions _systemEmailOptions = systemEmailOptions.Value;
         private readonly IEventLogService _eventLogService = eventLogService;
 
-        public async Task<User> CreateUserAsync(User user, string password, bool enabled = false) => (await CreateUser(user, password, enabled)).GetValueOrDefault(user);
-
         public async Task<Result<User>> CreateUser(User user, string password, bool enabled = false)
         {
             // Create basic user
@@ -180,12 +178,6 @@ namespace Account.Services.Implementations
             }
 
             return true;
-        }
-
-        public async Task CreateExternalUserAsync(User user)
-        {
-            await CreateExternalUser(user);
-            return;
         }
 
         public async Task<Result<User>> CreateExternalUser(User user)

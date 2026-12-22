@@ -128,25 +128,16 @@ namespace Core
             // User Customization Points, register your own versions afterwards if you wish
             services
                 .AddScoped<IBaselineUserMapper<TUser>, BaselineUserMapper<TUser>>()
-                .AddScoped<IMediaFileMediaMetadataProvider, MediaFileMediaMetadataProvider>()
                 .AddScoped<IContentItemMediaCustomizer, ContentItemMediaCustomizer>()
                 .AddScoped<IContentItemMediaMetadataQueryEditor, ContentItemMediaMetadataQueryEditor>()
                 .AddScoped<ICustomTaxonomyFieldParser, CustomTaxonomyFieldParser>()
                 .AddScoped<IContentItemToPageMetadataConverter, DefaultContentItemToPageMetadataConverter>()
-#pragma warning disable CS0618 // Type or member is obsolete - keeping for fallback purposes
-                .AddScoped<IWebPageToPageMetadataConverter, DefaultContentItemToPageMetadataConverter>()
-#pragma warning restore CS0618 // Type or member is obsolete
-                
 
                 // Main item retrieval that depends on baseline apis and user customizations
                 .AddScoped<IUserRepository, UserRepository<TUser>>()
                 .AddScoped<IMediaRepository, MediaRepository>()
                 .AddScoped<IMediaTagHelperService, MediaTagHelperService>()
                 .AddScoped<IContentCategoryRepository, ContentCategoryRepository>();
-
-#pragma warning disable CS0618 // Type or member is obsolete
-            services.AddScoped<IPageCategoryRepository, PageCategoryRepository>();
-#pragma warning restore CS0618 // Type or member is obsolete
 
             if (persistantStorageConfiguration != null) {
                 if (persistantStorageConfiguration is TempDataCookiePersistantStorageConfiguration tempDataConfiguration) {

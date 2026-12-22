@@ -679,8 +679,6 @@ select WebPageItemContentItemID, WebPageItemID, WebPageItemGUID, WebPageItemName
 
         #endregion
 
-        
-
         #region "Helper Dictionary Builders"
 
         private async Task<Dictionary<int, string>> ChannelToDefaultCulture()
@@ -800,21 +798,6 @@ where ChannelID not in (Select WebsiteChannelChannelID from CMS_WebsiteChannel)"
 
         #endregion
 
-        #region "Obsolete Methods"
-
-#pragma warning disable CS0618 // Type or member is obsolete
-        public Task<Result<DocumentIdentity>> HydrateDocumentIdentity(DocumentIdentity identity)
-        {
-            throw new NotImplementedException("This is not implemented in XbyK, only there for KX13 cross compatability");
-        }
-
-        public Task<Result<NodeIdentity>> HydrateNodeIdentity(NodeIdentity identity)
-        {
-            throw new NotImplementedException("This is not implemented in XbyK, only there for KX13 cross compatability");
-        }
-#pragma warning restore CS0618 // Type or member is obsolete
-
-        #endregion
     }
 
 }

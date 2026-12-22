@@ -13,19 +13,6 @@
         
         public Maybe<PathChannel> PathChannelLookup { get; init; }
 
-        [Obsolete("Use PathChannelLookup")]
-        public Maybe<Tuple<string, Maybe<int>>> PathAndChannelId
-        {
-            get
-            {
-                return PathChannelLookup.TryGetValue(out var pathChannelLookup) ? new Tuple<string, Maybe<int>>(pathChannelLookup.Path, pathChannelLookup.ChannelId) : Maybe.None;
-            }
-            init
-            {
-                PathChannelLookup = value.TryGetValue(out var tuple) ? new PathChannel(tuple.Item1, tuple.Item2) : Maybe.None;
-            }
-        }
-
         public string GetCacheKey()
         {
             var nodeAliasPathKey = "";

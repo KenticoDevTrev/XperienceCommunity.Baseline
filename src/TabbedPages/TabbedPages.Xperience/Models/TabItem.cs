@@ -10,16 +10,11 @@
         public TabItem(string name, int pageID)
         {
             Name = name;
-#pragma warning disable CS0618 // Type or member is obsolete
-            PageCultureID = pageID;
-#pragma warning restore CS0618 // Type or member is obsolete
             PageID = pageID;
         }
 
         public string Name { get; init; }
-        [Obsolete("Use PageID (in KX13 it's the DocumentID, XperienceByKentico it's the WebPageItemID")]
-        public int PageCultureID { get; init; }
-
+        
         /// <summary>
         /// The Page Identifier. DocumentID in KX13, WebPageItemID in XbyK
         /// </summary>

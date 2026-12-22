@@ -44,46 +44,6 @@ namespace Core.Repositories.Implementation
  
         public Maybe<int> GetChannelID(string? channelName = null) => GetChannelById().TryGetValue((channelName ?? _websiteChannelContext.WebsiteChannelName ?? string.Empty).ToLowerInvariant(), out var channelID) ? channelID : Maybe.None;
 
-        #region "Obsolete"
-
-        [Obsolete("Not applicable in XbyK")]
-        public string CurrentSiteDisplayName()
-        {
-            throw new NotImplementedException();
-        }
-
-        [Obsolete("Not applicable in XbyK")]
-        public int CurrentSiteID()
-        {
-            throw new NotImplementedException();
-        }
-
-        [Obsolete("Not applicable in XbyK")]
-        public string CurrentSiteName()
-        {
-            throw new NotImplementedException();
-        }
-
-        [Obsolete("Not applicable in XbyK")]
-        public Task<string> CurrentSiteNameAsync()
-        {
-            throw new NotImplementedException();
-        }
-
-        [Obsolete("Not applicable in XbyK")]
-        public Task<int> GetSiteIDAsync(string? siteName = null)
-        {
-            throw new NotImplementedException();
-        }
-
-        [Obsolete("Not applicable in XbyK")]
-        public string SiteNameById(int siteID)
-        {
-            throw new NotImplementedException();
-        }
-
-        #endregion
-
         private Dictionary<int, WebsitesChannelContextInfo> GetWebsiteChannelIdToChannelContext()
         {
             return _progressiveCache.Load(cs => {

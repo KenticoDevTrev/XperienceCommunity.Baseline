@@ -36,15 +36,6 @@ namespace Navigation.Repositories.Implementations
         private readonly IMemberAuthorizationFilter _memberAuthorizationFilter = memberAuthorizationFilter;
         private readonly BaselineNavigationOptions _baselineNavigationOptions = baselineNavigationOptions;
 
-        public Task<IEnumerable<SitemapNode>> GetSiteMapUrlSetAsync(SiteMapOptions options)
-        {
-            throw new NotImplementedException(@"Will not be used in Xperience by Kentico
-
-Instead use your own logic to retrieve the IEnumerable<IContentQueryDataContainer> of your items and then use the ISiteMapService.ConvertToSitemapNode to convert.
-
-May wish to overwrite and implement a custom ISiteMapCustomizationService to parsing individual page types (using the IWebPageQueryResultMapper or IContentItemQueryResultMapper) to map to your own data");
-        }
-
         public async Task<IEnumerable<SitemapNode>> GetSiteMapUrlSetAsync()
         {
             // Get anything inheriting the IBaseMetadata

@@ -56,22 +56,5 @@
         /// <typeparam name="T">The Type of PageIdentity (Content Type or Reusable Schema Interface), will return the PageIdentity of that type IF the retrieved page is of that type or inherits the given Interface.</typeparam>
         /// <returns>The Page Identity </returns>
         Task< Result<PageIdentity<T>>> GetPageAsync<T>(TreeCultureIdentity identity);
-
-
-        /// <summary>
-        /// Gets the PageIdentity information based on the given identifier
-        /// </summary>
-        /// <param name="identity">The Node Identity (you can use string/int/guid .ToNodeIdentity() extension)</param>
-        /// <returns>The Page Identity</returns>
-        [Obsolete("Use GetPage(TreeIdentity)")]
-        Task<Result<PageIdentity>> GetPageAsync(NodeIdentity identity);
-
-        /// <summary>
-        /// Gets the PageIdentity information based on the given identifier
-        /// </summary>
-        /// <param name="identity">The Document Identity (you can use string/int/guid .ToDocumentIdentity() extension)</param>
-        /// <returns>The Page Identity </returns>
-        [Obsolete("Use GetPage(TreeCultureIdentity)")]
-        Task<Result<PageIdentity>> GetPageAsync(DocumentIdentity identity);
     }
 }

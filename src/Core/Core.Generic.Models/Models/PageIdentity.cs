@@ -24,28 +24,6 @@
             PageType = pageType;
             Culture = culture;
         }
-
-        [Obsolete("Use primary constructor, passing NodeID as both PageID and ContentID, and NodeGuid as both PageGuid and ContentGuid, NodeAlias as both Alias and ContentName, DocumentID/Guid as ContentCultureID/Guid, and SiteID as ChannelID")]
-        public PageIdentity(string name, string alias, int nodeID, Guid nodeGUID, int documentID, Guid documentGUID, string path, string culture, string relativeUrl, string absoluteUrl, int nodeLevel, int nodeSiteID, string pageType)
-        {
-            Name = name;
-            Alias = alias;
-            PageID = nodeID;
-            ContentID = nodeID;
-            PageGuid = nodeGUID;
-            ContentGuid = nodeGUID;
-            ContentName = alias;
-            ContentCultureID = documentID;
-            ContentCultureGuid = documentGUID;
-            Path = path;
-            RelativeUrl = relativeUrl;
-            AbsoluteUrl = absoluteUrl;
-            PageLevel = nodeLevel;
-            ChannelID = nodeSiteID;
-            PageType = pageType;
-            Culture = culture;
-        }
-
         
         /// <summary>
         /// The Name of the page (tree)
@@ -123,39 +101,18 @@
         public Guid ContentCultureGuid { get; init; }
 
 
-        [Obsolete("Use PageLevel")]
-        public int NodeLevel => PageLevel;
-
-        [Obsolete("Use ChannelID")]
-        public int NodeSiteID => ChannelID;
-
-        [Obsolete("Use ContentID for data lookups, PageID for tree structure related lookups")]
-        public int NodeID => ContentID;
-
-        [Obsolete("Use ContentGuid for data lookups, PageGuid for tree structure related lookups")]
-        public Guid NodeGUID => ContentGuid;
-
-        [Obsolete("Use ContentCultureID")]
-        public int DocumentID => ContentCultureID;
-
-        [Obsolete("Use ContentCultureGuid")]
-        public Guid DocumentGUID => ContentCultureGuid;
-
         public string Culture { get; init; }
 
         public ContentIdentity ContentIdentity
         {
             get
             {
-#pragma warning disable CS0618 // Type or member is obsolete - Fine for KX13
                 return new ContentIdentity()
                 {
                     ContentID = ContentID,
                     ContentGuid = ContentGuid,
-                    PathChannelLookup = new PathChannel(Path: Path, ChannelId: ChannelID),
                     ContentName = (Path.Split("/", StringSplitOptions.RemoveEmptyEntries).Last() ?? string.Empty).AsNullOrWhitespaceMaybe()
                 };
-#pragma warning restore CS0618 // Type or member is obsolete
             }
         }
 
@@ -163,14 +120,11 @@
         {
             get
             {
-#pragma warning disable CS0618 // Type or member is obsolete - Fine for KX13
                 return new ContentCultureIdentity()
                 {
                     ContentCultureID = ContentCultureID,
                     ContentCultureGuid = ContentCultureGuid,
-                    PathCultureChannelLookup = new PathCultureChannel(Path: Path, Culture: Culture, ChannelId: ChannelID)
                 };
-#pragma warning restore CS0618 // Type or member is obsolete
             }
         }
 
@@ -200,34 +154,7 @@
             }
         }
 
-        [Obsolete("Use ContentIdentity or TreeIdentity")]
-        public NodeIdentity NodeIdentity
-        {
-            get
-            {
-                return new NodeIdentity()
-                {
-                    NodeId = ContentID,
-                    NodeGuid = ContentGuid,
-                    NodeAliasPathAndSiteId = new Tuple<string, Maybe<int>>(Path, ChannelID)
-                };
-            }
-        }
-
-        [Obsolete("Use ContentCultureIdentity")]
-        public DocumentIdentity DocumentIdentity
-        {
-            get
-            {
-                return new DocumentIdentity()
-                {
-                    DocumentId = ContentCultureID,
-                    DocumentGuid = ContentCultureGuid,
-                    NodeAliasPathAndMaybeCultureAndSiteId = new Tuple<string, Maybe<string>, Maybe<int>>(Path, Culture, ChannelID)
-                };
-            }
-        }
-
+        
 
         public string GetCacheKey()
         {
@@ -256,12 +183,6 @@
     public record PageIdentity<T> : PageIdentity
     {
         public PageIdentity(string name, string alias, int pageID, Guid pageGuid, int contentID, string contentName, Guid contentGuid, int contentCultureID, Guid contentCultureGuid, string path, string culture, string relativeUrl, string absoluteUrl, int level, int channelID, string pageType, T data) : base(name, alias, pageID, pageGuid, contentID, contentName, contentGuid, contentCultureID, contentCultureGuid, path, culture, relativeUrl, absoluteUrl, level, channelID, pageType)
-        {
-            Data = data;
-        }
-
-        [Obsolete("Use primary constructor, passing NodeID as both PageID and ContentID, and NodeGuid as both PageGuid and ContentGuid, NodeAlias as both Alias and ContentName, DocumentID/Guid as ContentCultureID/Guid, and SiteID as ChannelID")]
-        public PageIdentity(string name, string alias, int nodeID, Guid nodeGUID, int documentID, Guid documentGUID, string path, string culture, string relativeUrl, string absoluteUrl, int nodeLevel, int nodeSiteID, string pageType, T data) : base(name, alias, nodeID, nodeGUID, documentID, documentGUID, path, culture, relativeUrl, absoluteUrl, nodeLevel, nodeSiteID, pageType)
         {
             Data = data;
         }

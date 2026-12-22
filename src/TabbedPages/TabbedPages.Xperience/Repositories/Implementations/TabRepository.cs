@@ -70,12 +70,6 @@ namespace TabbedPages.Repositories.Implementations
             return filteredTabs.Select(x => x.Model);
 
         }
-
-        [Obsolete("Use GetTabsAsync(TreeIdentity), will not be implemented in Xperience by Kentico")]
-        public Task<IEnumerable<TabItem>> GetTabsAsync(NodeIdentity parentIdentity)
-        {
-            throw new NotImplementedException("Use GetTabsAsync(TreeIdentity), will not be implemented in Xperience by Kentico");
-        }
     }
 
     

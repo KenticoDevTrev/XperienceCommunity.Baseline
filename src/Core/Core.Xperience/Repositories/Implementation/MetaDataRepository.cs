@@ -1,7 +1,4 @@
 ﻿using CMS.Websites;
-using Core.Models;
-using Generic;
-using Kentico.Content.Web.Mvc;
 using System.Data;
 
 namespace Core.Repositories.Implementation
@@ -55,48 +52,6 @@ namespace Core.Repositories.Implementation
                 return await GetMetaDataInternalAsync(contentItem, canonicalUrl, thumbnail);
             }
             return Result.Failure<PageMetaData>("No webpage found by that tree culture identity");
-        }
-
-        public async Task<Result<PageMetaData>> GetMetaDataAsync(int contentCultureId, string? thumbnail = null)
-        {
-            if ((await GetTranslationDictionary()).ContentCultureIdToIdentity.TryGetValue(contentCultureId, out var identity)) {
-                return await GetMetaDataAsync(identity, thumbnail);
-            }
-            return Result.Failure<PageMetaData>("Could not find page by that content culture ID (make sure it's the ContentItemLanguageMetadataID)");
-        }
-
-        public async Task<Result<PageMetaData>> GetMetaDataAsync(Guid contentCultureGuid, string? thumbnail = null)
-        {
-            if ((await GetTranslationDictionary()).ContentCultureGuidToIdentity.TryGetValue(contentCultureGuid, out var identity)) {
-                return await GetMetaDataAsync(identity, thumbnail);
-            }
-            return Result.Failure<PageMetaData>("Could not find page by that content culture GUID (make sure it's the ContentItemLanguageMetadataGUID)");
-        }
-
-        private async Task<ContentCultureLookup> GetTranslationDictionary()
-        {
-            return await _progressiveCache.LoadAsync(async cs => {
-
-                if (cs.Cached) {
-                    cs.CacheDependency = CacheHelper.GetCacheDependency("webpageitem|all");
-                }
-
-                var query = @"select ContentItemLanguageMetadataID, ContentItemLanguageMetadataGUID, WebPageItemID, ContentItemLanguageMetadataContentLanguageID from CMS_ContentItemLanguageMetadata
-inner join CMS_ContentItem on ContentItemID = ContentItemLanguageMetadataContentItemID
-inner join CMS_WebPageItem on WebPageItemContentItemID = ContentItemID";
-                var results = await XperienceCommunityConnectionHelper.ExecuteQueryAsync(query, [], QueryTypeEnum.SQLQuery);
-
-                var idToTree = new Dictionary<int, TreeCultureIdentity>();
-                var guidToTree = new Dictionary<Guid, TreeCultureIdentity>();
-                foreach (var row in results.Tables[0].Rows.Cast<DataRow>()) {
-                    var identity = new TreeCultureIdentity(_languageIdentifierRepository.LanguageIdToName((int)row["ContentItemLanguageMetadataContentLanguageID"])) {
-                        PageID = (int)row[nameof(WebPageFields.WebPageItemID)]
-                    };
-                    idToTree.TryAdd((int)row["ContentItemLanguageMetadataID"], identity);
-                    guidToTree.TryAdd((Guid)row["ContentItemLanguageMetadataGUID"], identity);
-                }
-                return new ContentCultureLookup(idToTree, guidToTree);
-            }, new CacheSettings(CacheMinuteTypes.VeryLong.ToDouble(), "MetadataRepository_GetTranslationDictionary"));
         }
 
         public async Task<Result<PageMetaData>> GetMetaDataAsync(string? thumbnail = null)

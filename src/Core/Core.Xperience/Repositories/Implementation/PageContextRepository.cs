@@ -1,7 +1,4 @@
-﻿using CMS.ContentEngine;
-using CMS.Core;
-using CMS.Websites;
-using CMS.Websites.Routing;
+﻿using CMS.Websites.Routing;
 using Kentico.Content.Web.Mvc;
 using Kentico.Content.Web.Mvc.Routing;
 using Kentico.PageBuilder.Web.Mvc;
@@ -38,18 +35,6 @@ namespace Core.Repositories.Implementation
         public async Task<Result<PageIdentity>> GetPageAsync(TreeIdentity identity) => (await identity.GetOrRetrievePageID(_identityService)).TryGetValue(out var webPageItemId) ? await GetPageInternal(webPageItemId) : Result.Failure<PageIdentity>("No Web Page Item Found with that identity");
 
         public async Task<Result<PageIdentity>> GetPageAsync(TreeCultureIdentity identity) => (await identity.GetOrRetrievePageID(_identityService)).TryGetValue(out var webPageItemId) ? await GetPageInternal(webPageItemId, identity.Culture.ToLowerInvariant()) : Result.Failure<PageIdentity>("No Web Page Item Found with that identity");
-
-        [Obsolete("Not supported in Xperience by Kentico, use GetPageAsync(TreeIdentity)")]
-        public Task<Result<PageIdentity>> GetPageAsync(NodeIdentity identity)
-        {
-            throw new NotImplementedException("Not supported in Xperience by Kentico, use GetPageAsync(TreeIdentity)");
-        }
-
-        [Obsolete("Not supported in Xperience by Kentico, use GetPageAsync(TreeCultureIdentity)")]
-        public Task<Result<PageIdentity>> GetPageAsync(DocumentIdentity identity)
-        {
-            throw new NotImplementedException("Not supported in Xperience by Kentico, use GetPageAsync(TreeIdentity)");
-        }
 
         public Task<bool> IsEditModeAsync() => Task.FromResult(_pageBuilderDataContextRetriever.Retrieve().EditMode);
 

@@ -212,9 +212,6 @@ namespace CMS.ContentEngine
         
         public static ContentTypeQueryParameters InTreeCultureIdentity(this ContentTypeQueryParameters queryParams, TreeIdentity identity) => queryParams.InTreeIdentities([identity]);
 
-        [Obsolete("No longer needed, base .Columns now handles if there are or aren't existing columns listings")]
-        public static ContentTypeQueryParameters ColumnsSafe(this ContentTypeQueryParameters queryParams, params string[] columns) => queryParams.Columns(columns);
-
         public static ContentTypeQueryParameters Path(this ContentTypeQueryParameters queryParams, string path, PathTypeEnum type = PathTypeEnum.Explicit)
         {
             var pathNormalized = $"/{path.Trim('%').Trim('/')}";

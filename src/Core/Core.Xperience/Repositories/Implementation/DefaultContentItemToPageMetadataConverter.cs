@@ -1,11 +1,7 @@
 ﻿using CMS.Websites;
 namespace Core.Repositories.Implementation
 {
-    public class DefaultContentItemToPageMetadataConverter : IContentItemToPageMetadataConverter,
-
-#pragma warning disable CS0618 // Type or member is obsolete, will remove later
-        IWebPageToPageMetadataConverter
-#pragma warning restore CS0618 // Type or member is obsolete, will remove later
+    public class DefaultContentItemToPageMetadataConverter : IContentItemToPageMetadataConverter
     {
         public Task<Result<PageMetaData>> MapAndGetPageMetadata(IWebPageContentQueryDataContainer webPageContentQueryDataContainer, PageMetaData baseMetaData)
         {

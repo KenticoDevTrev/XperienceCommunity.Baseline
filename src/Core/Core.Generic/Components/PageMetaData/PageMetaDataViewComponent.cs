@@ -11,7 +11,7 @@
         /// the xContentCultureId is only in there for reverse compatability, it's obsoleted now.
         /// </summary>
         /// <returns></returns>
-        public async Task<IViewComponentResult> InvokeAsync(TreeCultureIdentity? xTreeCultureIdentity = null, int xContentCultureId = -1)
+        public async Task<IViewComponentResult> InvokeAsync(TreeCultureIdentity? xTreeCultureIdentity = null)
         {
             if (_httpContextAccessor.HttpContext.AsMaybe().TryGetValue(out var httpContext) && httpContext.Items.TryGetValue("ManualMetaDataAdded", out _))
             {
@@ -19,13 +19,7 @@
                 return Content(string.Empty);
             }
 
-#pragma warning disable CS0618 // Type or member is obsolete - Keeping in for now for reverse compatability
-            var metaData =
-                xTreeCultureIdentity != null ? await _metaDataRepository.GetMetaDataAsync(xTreeCultureIdentity) : (
-                    xContentCultureId > 0 ? await _metaDataRepository.GetMetaDataAsync(xContentCultureId) : 
-                    await _metaDataRepository.GetMetaDataAsync()
-                );
-#pragma warning restore CS0618 // Type or member is obsolete
+            var metaData = xTreeCultureIdentity != null ? await _metaDataRepository.GetMetaDataAsync(xTreeCultureIdentity) : await _metaDataRepository.GetMetaDataAsync();
 
             if (metaData.TryGetValue(out var metaDataVal))
             {

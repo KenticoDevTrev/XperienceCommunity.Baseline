@@ -11,16 +11,6 @@ namespace Account.Services
         /// <param name="password">The Password</param>
         /// <param name="enabled">If they should be enabled right away</param>
         /// <returns>The UserInfo Object</returns>
-        [Obsolete("Use CreateUser")]
-        Task<User> CreateUserAsync(User user, string password, bool enabled = false);
-
-        /// <summary>
-        /// Creates a user on the website.
-        /// </summary>
-        /// <param name="user">The User information</param>
-        /// <param name="password">The Password</param>
-        /// <param name="enabled">If they should be enabled right away</param>
-        /// <returns>The UserInfo Object</returns>
         Task<Result<User>> CreateUser(User user, string password, bool enabled = false);
 
 
@@ -87,14 +77,6 @@ namespace Account.Services
         /// <param name="password"></param>
         /// <returns></returns>
         Task<bool> ValidatePasswordPolicyAsync(string password);
-
-        /// <summary>
-        /// Creates an external user
-        /// </summary>
-        /// <param name="user">The user</param>
-        /// <returns></returns>
-        [Obsolete("Use CreateExternalUser")]
-        Task CreateExternalUserAsync(User user);
 
         /// <summary>
         /// Creates an external user

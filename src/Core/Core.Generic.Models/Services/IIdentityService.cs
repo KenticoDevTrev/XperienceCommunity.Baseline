@@ -69,11 +69,5 @@
         /// <returns>The Content Type Code Name</returns>
         Task<Result<string>> GetContentType(ContentCultureIdentity identity);
 
-        [Obsolete("Use HydrateTreeIdentity or HydrateContentIdentity")]
-        Task<Result<NodeIdentity>> HydrateNodeIdentity(NodeIdentity identity);
-        
-        [Obsolete("Use HydrateTreeCultureIdentity or HydrateContentCultureIdentity")]
-        Task<Result<DocumentIdentity>> HydrateDocumentIdentity(DocumentIdentity identity);
-
     }
 }

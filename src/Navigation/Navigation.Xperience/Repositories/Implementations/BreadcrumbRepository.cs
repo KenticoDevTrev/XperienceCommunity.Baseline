@@ -57,8 +57,6 @@ namespace Navigation.Repositories.Implementations
             return Task.FromResult(new BreadcrumbJsonLD(itemListElement));
         }
 
-        public Task<List<Breadcrumb>> GetBreadcrumbsAsync(int nodeID, bool includeDefaultBreadcrumb = true) => GetBreadcrumbsAsync(nodeID.ToTreeIdentity(), includeDefaultBreadcrumb);
-
         public async Task<List<Breadcrumb>> GetBreadcrumbsAsync(TreeIdentity treeIdentity, bool includeDefaultBreadcrumb = true)
         {
             if (!(await treeIdentity.GetOrRetrievePageID(_identityService)).TryGetValue(out var webPageItemID)) {

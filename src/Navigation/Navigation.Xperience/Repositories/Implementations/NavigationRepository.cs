@@ -71,10 +71,6 @@ namespace Navigation.Repositories.Implementations
             }
         }
 
-        public Task<string> GetAncestorPathAsync(Guid nodeGuid, int levels, bool levelIsRelative = true, int minAbsoluteLevel = 2) => GetAncestorPathAsync(nodeGuid.ToTreeIdentity(), levels, levelIsRelative, minAbsoluteLevel);
-
-        public Task<string> GetAncestorPathAsync(int nodeID, int levels, bool levelIsRelative = true, int minAbsoluteLevel = 2) => GetAncestorPathAsync(nodeID.ToTreeIdentity(), levels, levelIsRelative, minAbsoluteLevel);
-
         public async Task<string> GetAncestorPathAsync(TreeIdentity treeIdentity, int levels, bool levelIsRelative = true, int minAbsoluteLevel = 2)
         {
             if ((await treeIdentity.GetOrRetrievePathChannelLookup(_identityService)).TryGetValue(out var pathChannel)) {

@@ -14,10 +14,6 @@ namespace Core.Services.Implementation
 
         public async Task<Result<MediaItem>> GetMediaItemFromUrl(string url)
         {
-            if (url.IsMediaUrl() && url.ParseGuidFromMediaUrl().TryGetValue(out var mediaMediaGuid)
-                && (await _mediaRepository.GetMediaItemAsync(mediaMediaGuid)).TryGetValue(out var mediaMediaItem)) {
-                return mediaMediaItem;
-            }
             if (url.IsContentAssetUrl() && url.ParseGuidFromAssetUrl().TryGetValue(out var mediaContentAssetGuid)
                 && (await _mediaRepository.GetContentItemAsset(mediaContentAssetGuid.ContentItemGuid.ToContentIdentity(), mediaContentAssetGuid.FieldGuid, url.GetContentAssetUrlLanguage().AsNullableValue())).TryGetValue(out var contentMediaItem)) {
                 return contentMediaItem;

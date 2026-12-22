@@ -71,9 +71,6 @@
         /// </summary>
         public string MediaExtension { get; init; }
 
-        [Obsolete("Please use either MediaPermanentUrl (ie /getmedia), or MediaDirectUrl (ie /MySite/media/Library/file.png)")]
-        public string MediaUrl => MediaDirectUrl;
-
         /// <summary>
         /// The URL to the file directly, not recommended to use over the Permanent Url
         /// </summary>

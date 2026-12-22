@@ -4,9 +4,6 @@ using CMS.Helpers;
 using Core.Enums;
 using Core.Models;
 using Core.Repositories;
-using CSharpFunctionalExtensions;
-using Localization.Models;
-using Localization.Repositories;
 using MVCCaching;
 using System.Text.Json;
 
@@ -23,36 +20,6 @@ namespace Localization.Repositories.Implementations
         private readonly ICacheDependencyScopedBuilderFactory _cacheDependencyBuilder = cacheDependencyBuilder;
         private readonly ILanguageRepository _languageRepository = languageRepository;
         private readonly IInfoProvider<ContentLanguageInfo> _contentLanguageInfoProvider = contentLanguageInfoProvider;
-
-        public LocalizedCategoryItem LocalizeCategoryItem(CategoryItem categoryItem, string cultureCode)
-        {
-            if (!GetCategoryIdToLocalizedWithVariants().TryGetValue(categoryItem.CategoryID, out var categoryWithVariants)) {
-                return new LocalizedCategoryItem(categoryID: categoryItem.CategoryID,
-                                                 categoryGuid: categoryItem.CategoryGuid,
-                                                 categoryName: categoryItem.CategoryName,
-                                                 categoryTypeID: categoryItem.CategoryTypeID,
-                                                 categoryDisplayName: categoryItem.CategoryDisplayName,
-                                                 categoryParentID: categoryItem.CategoryParentID.AsNullableIntValue()) 
-                                                 { 
-                                                    CategoryDescription = categoryItem.CategoryDescription 
-                                                 };
-            };
-            var lookup = cultureCode.ToLowerInvariant();
-            var lookupAlt = lookup.Split('-')[0];
-
-            // Direct Matchies
-            if (categoryWithVariants.LanguageVariants.TryGetValue(lookup, out var localizedCategory)) {
-                return localizedCategory;
-            }
-            if (!lookupAlt.Equals(lookup) && categoryWithVariants.LanguageVariants.TryGetValue(lookupAlt, out var localizedCategorySplit)) {
-                return localizedCategorySplit;
-            }
-
-            // No matches, just use main one
-            return categoryWithVariants.MainCategoryItem;
-        }
-
-        public IEnumerable<LocalizedCategoryItem> LocalizeCategoryItems(IEnumerable<CategoryItem> categories, string cultureCode) => categories.Select(x => LocalizeCategoryItem(x, cultureCode));
 
         public async Task<LocalizedCategoryItem> LocalizeCategoryItemAsync(CategoryItem categoryItem, string? cultureCode = null)
         {
