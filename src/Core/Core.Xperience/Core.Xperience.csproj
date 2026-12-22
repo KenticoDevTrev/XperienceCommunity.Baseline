@@ -1,0 +1,37 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+	<PropertyGroup>
+    <TargetFramework>$(NetCoreTargetVersion)</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <WarningsAsErrors>Nullable</WarningsAsErrors>
+    <RootNamespace>Core</RootNamespace>
+    <AssemblyName>XperienceCommunity.Baseline.$(MSBuildProjectName)</AssemblyName>
+		<AddRazorSupportForMvc>true</AddRazorSupportForMvc>
+	</PropertyGroup>
+
+  <!-- Disable stupid Result conflict with HotChocolate -->
+  <PropertyGroup>
+    <HotChocolateImplicitUsings>disable</HotChocolateImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AssemblyAttribute Include="CMS.AssemblyDiscoverableAttribute" />
+  </ItemGroup>
+
+	<ItemGroup>
+	  <PackageReference Include="Kentico.Xperience.WebApp" Version="32.0.2" />
+	  <PackageReference Include="XperienceCommunity.ImageProcessing" Version="3.0.0" />
+	  <PackageReference Include="XperienceCommunity.PartialWidgetPage" Version="32.0.0" />
+    <PackageReference Include="XperienceCommunity.ChannelSettings" Version="1.4.0" />
+    <PackageReference Include="XperienceCommunity.DevTools.MVCCaching" Version="4.0.0" />
+    <PackageReference Include="XperienceCommunity.DevTools.QueryExtensions" Version="5.0.0" />
+    <PackageReference Include="XperienceCommunity.MemberRoles" Version="2.7.0" />
+    <PackageReference Include="XperienceCommunity.RelationshipsExtended.Core" Version="2.0.0" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <ProjectReference Include="..\Core.Generic\Core.Generic.csproj" />
+	</ItemGroup>
+
+</Project>

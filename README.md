@@ -1,19 +1,19 @@
 
 # XperienceCommunity.Baseline
 
-Core Systems, Tools, and Structure to ensure a superior Kentico Website that's easy to migrate, for Kentico Xperience 13 and eventually Xperience by Kentico
+Core Systems, Tools, and Structure to ensure a superior Kentico Website that's easy to migrate.
 
-**NOTE** If you are not developing in Kentico Xperience 13, I would honestly recommend you do NOT use the Baseline v2, or if you use it only pull in the necessary pieces.  See the Goal and History section below for more.
+**NOTE** If you are developing in Xperience by Kentico, It may be more worthwhile to simply copy the Baseline elements into your project so you are not dependenty upon the Xperience Versin/Hotfix that these projects are in.  See the Goal and History section below for more.
 
-**[View Installation Instructions and Starting Site Setup for Xperience by Kentico](documentation/site/site-xbyk-setup.md)**
+**[View Installation Instructions and Starting Site Setup for Xperience by Kentico (to be updated to v3)](documentation/site/site-xbyk-setup.md)**
 
-**[View Installation Instructions and Starting Site Setup for KX13](documentation/site/site-kx13-setup.md)**
+**[View Installation Instructions and Starting Site Setup for KX13 (version 2)](documentation/site/site-kx13-setup.md)**
 
-Special thanks to my previous employer [Heartland Business Systems](https://www.hbs.net) who supported me as I created this baseline, adding things we all learned on projects into this (and other repositories) and allowing me to give them away to the Kentico Community. If you need a kentico partner to implement a Baseline project, I would definitely get in touch with them.
+Special thanks to my previous employer [Heartland Business Systems](https://www.hbs.net) who supported me as I created this baseline, adding things we all learned on projects into this (and other repositories) and allowing me to give them away to the Kentico Community. If you need a Kentico partner to implement a Baseline project, I would definitely get in touch with them.
 
 Also thanks to my other previous employer [Movement Mortgage](https://www.movement.com) who shares my desire to serve and bless others, and allowed me to get the Version 2 up that got things prepared for the Xperience by Kentico implementation.
 
-Lastly thanks to my wife for bearing with me as I stressed and had near-nervous breakdowns creating the Xperience by Kentico Implementation by my self-imposed Christmas Deadline (12/22/2024 at 3:00 am as i write this).
+Lastly thanks to my wife for bearing with me as i work way too hard on things.
 
 ## Please Star / Send a Linked In Message
 
@@ -29,13 +29,17 @@ It then evolved to support Kentico Xperience 13 MVC5, and then upgraded to MVC .
 
 Later it morphed into a structure that would make it easy for Kentico Xperience 13 sites to be able to upgrade to Xperience by Kentico (Kentico agnostic core functionality, then implemented in Kentico Xperience 13), and also got things ready for Xperience by Kentico (v2.0.0)
 
-Finally, I was able to implement it in Xperience by Kentico (v2.3.0), which now provides a great turn-key solution for people looking to use Xperience by Kentico.
+I was able to implement it in Xperience by Kentico (v2.3.0), which now provides a great turn-key solution for people looking to use Xperience by Kentico.  This has been updated through v2.11.2 (Refresh 31)
 
-Xperience by Kentico was still missing many key features at the time which the Baseline saught to fill in, however now the platform is robust and many of these work-arounds are no longer needed, thus the Baseline v2 is not a good choice for starting out with a new Xperience by Kentico Project, wait for v3 (mid 2026) or simply look and grab what functionality / logic you want from this baseline for your own usage until then.
+In Dec 2026, Version 3 remove the Kentico Xperience 13 support and simplified the structure and moved to .net 10.
 
-### Final Baseline v2 - Future v3
+### Upgrading from v2
 
-Version 2.10 is the final version of the Baseline that features "Dual Support" for Kentico Xperience 13 and Xperience by Kentico.  In 2026, we plan on creating a brand new Baseline that will be Xperience Only, and will focus on leveraging all the new Xperience Features without all the complex Project Structure / Hacks / "Kentico Agnostic" projects since people will no longer are developing on Kentico Xperience 13 (or at least shouldn't be).  Version 3 will also be built in .net 10.
+[Please see the Version 3 Upgrade Doc](Version3ChangeLogAndMigration.md)
+
+### Final Baseline v3
+
+Version 3 is probably the final version of the Baseline.  I'll try to handle any bugs, but at this point most bugs have been resolved, and you can easily copy either pieces or the entire project into your own solution.  I'll do my best to update the version if there are breaking refreshes, but structurally there shouldn't be any additions or updates beyond this.
 
 ### Documentation
 
@@ -48,6 +52,8 @@ Documentation is my next goal, I'll be focusing on the Xperience by Kentico at t
 As each refresh is launched, the baseline is being updated to the latest Xperience Refresh.  Below is a table of the Baseline version to the Refresh
 
 Baseline => Xperience
+- v3.1.* => 32.0.2
+- v3.0.* => 32.0.2
 - v2.11 => 31.1.2
 - v2.10 => 31.0.0
 - v2.9 => 30.6.3
@@ -58,6 +64,9 @@ Baseline => Xperience
 - v2.4 => 30.1.0
 - v2.3 => 30.0.0
 
+## Version: 3.0 (Dec 22, 2026)
+
+Revamped to remove KX13 logic.  Updated to 32.0.2, and .Net 10.  Removed obsolete tags.
 
 ## Version: 2.11 (June 20, 2026)
 

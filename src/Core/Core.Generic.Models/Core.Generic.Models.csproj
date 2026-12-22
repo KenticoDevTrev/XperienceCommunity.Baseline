@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+    <TargetFramework>$(NetCoreTargetVersion)</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <WarningsAsErrors>Nullable</WarningsAsErrors>
+    <RootNamespace>Core</RootNamespace>
+    <AssemblyName>XperienceCommunity.Baseline.$(MSBuildProjectName)</AssemblyName>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="FluentValidation" Version="11.11.0" />
+		<PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="11.11.0" />
+		<PackageReference Include="CSharpFunctionalExtensions" Version="3.7.0" />
+		<PackageReference Include="MVCCaching.Base.Core" Version="6.0.0" />
+		<PackageReference Include="XperienceCommunity.ChannelSettings.Core" Version="1.4.0" />
+		<PackageReference Include="XperienceCommunity.MemberRoles.Core" Version="2.7.0" />
+	</ItemGroup>
+
+</Project>
