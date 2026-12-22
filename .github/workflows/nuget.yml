@@ -18,6 +18,9 @@ jobs:
   deploy:
     name: 'Deploy'
     runs-on: 'ubuntu-latest'
+    permission:
+      id-token: write
+      contents: read
     steps:
     - name: 'Checkout'
       uses: actions/checkout@v2
