@@ -20,7 +20,7 @@
 
   <ItemGroup>
     <!-- TODO: Needs to be updated to latest Xperience package when possible -->
-    <PackageReference Include="Kentico.Xperience.Lucene.Admin" Version="13.0.2" />
+    <PackageReference Include="Kentico.Xperience.Lucene.Admin" Version="16.0.2" />
   </ItemGroup>
 
   <ItemGroup>

@@ -2,14 +2,9 @@
 using CMS.Helpers;
 using CMS.Websites;
 using CMS.Websites.Routing;
-using Core.Models;
-using Core.Services;
 using Generic;
 using Kentico.Content.Web.Mvc;
-using MVCCaching;
-using TabbedPages.Models;
 using XperienceCommunity.MemberRoles.Models;
-using XperienceCommunity.MemberRoles.Repositories;
 using XperienceCommunity.MemberRoles.Services;
 
 namespace TabbedPages.Repositories.Implementations
@@ -19,9 +14,9 @@ namespace TabbedPages.Repositories.Implementations
         IProgressiveCache progressiveCache,
         ICacheRepositoryContext cacheRepositoryContext,
         IContentQueryExecutor contentQueryExecutor,
+        IWebsiteChannelContext websiteChannelContext,
         IMemberPermissionConfigurationService memberPermissionConfigurationService,
-        IMemberAuthorizationFilter memberAuthorizationFilter,
-        IWebsiteChannelContext websiteChannelContext) : ITabRepository
+        IMemberAuthorizationFilter memberAuthorizationFilter) : ITabRepository
     {
         private readonly IIdentityService _identityService = identityService;
         private readonly ICacheDependencyScopedBuilderFactory _cacheDependencyBuilderFactory = cacheDependencyBuilderFactory;

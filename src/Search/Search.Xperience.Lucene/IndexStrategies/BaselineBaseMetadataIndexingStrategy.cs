@@ -34,8 +34,8 @@ namespace Search.Library.Xperience.Lucene.IndexStrategies
         private readonly BaselineSearchLuceneWebScraperSanitizer _baselineSearchLuceneWebScraperSanitizer = baselineSearchLuceneWebScraperSanitizer;
         private readonly IInfoProvider<TagInfo> _tagInfoProvider = tagInfoProvider;
         public const string CRAWLER_CONTENT_FIELD_NAME = "Content";
-
-        public override async Task<Document?> MapToLuceneDocumentOrNull(IIndexEventItemModel item)
+        
+        public override async Task<Document?> MapToLuceneDocumentOrNull(IIndexEventItemModel item, LuceneDocumentMappingContext context, CancellationToken cancellationToken)
         {
             var document = new Document();
 

@@ -1,6 +1,6 @@
-﻿using Account.Admin.Xperience.Models;
-using Account.Models;
+﻿using Account.Models;
 using CMS.ContentEngine;
+using CMS.Core;
 using CMS.DataEngine;
 using Kentico.Xperience.Admin.Base;
 using Kentico.Xperience.Admin.Base.FormAnnotations;
@@ -15,16 +15,17 @@ using XperienceCommunity.ChannelSettings.Repositories;
     templateName: TemplateNames.EDIT,
     order: UIPageOrder.NoOrder)]
 
-namespace Account.Admin.Xperience.Models
+namespace Account.Models
 {
 
     public class AccountChannelSettingsExtender(Kentico.Xperience.Admin.Base.Forms.Internal.IFormItemCollectionProvider formItemCollectionProvider,
                                                                      IFormDataBinder formDataBinder,
                                                                      IChannelCustomSettingsRepository customChannelSettingsRepository,
                                                                      IChannelSettingsInternalHelper channelCustomSettingsInfoHandler,
-                                                                     IInfoProvider<ChannelInfo> channelInfoProvider)
+                                                                     IInfoProvider<ChannelInfo> channelInfoProvider,
+                                                                     IEventLogService eventLogService)
         // Change type below to your settings
-        : ChannelCustomSettingsPage<AccountChannelSettingsFormAnnotated>(formItemCollectionProvider, formDataBinder, customChannelSettingsRepository, channelCustomSettingsInfoHandler, channelInfoProvider)
+        : ChannelCustomSettingsPage<AccountChannelSettingsFormAnnotated>(formItemCollectionProvider, formDataBinder, customChannelSettingsRepository, channelCustomSettingsInfoHandler, channelInfoProvider, eventLogService)
     {
     }
 

@@ -24,13 +24,13 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Kentico.Xperience.WebApp" Version="31.1.2" />
+    <PackageReference Include="Kentico.Xperience.WebApp" Version="32.0.2" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\..\Core\Core.Xperience\Core.Xperience.csproj" />
     <ProjectReference Include="..\Account.Generic\Account.Generic.csproj" />
-    <PackageReference Include="XperienceCommunity.DevTools.Authorization.MemberRoles" Version="2.1.0" />
+    <PackageReference Include="XperienceCommunity.DevTools.Authorization.MemberRoles" Version="2.2.0" />
   </ItemGroup>
 
 </Project>

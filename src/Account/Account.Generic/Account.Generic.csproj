@@ -15,10 +15,10 @@
 
 	<ItemGroup>
 	  <ProjectReference Include="..\..\Core\Core.Generic.Models\Core.Generic.Models.csproj" />
-    <PackageReference Include="Microsoft.AspNetCore.Authentication.Facebook" Version="8.0.10" />
-    <PackageReference Include="Microsoft.AspNetCore.Authentication.Google" Version="8.0.10" />
-    <PackageReference Include="Microsoft.AspNetCore.Authentication.MicrosoftAccount" Version="8.0.10" />
-    <PackageReference Include="Microsoft.AspNetCore.Authentication.Twitter" Version="8.0.10" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.Facebook" Version="10.0.16" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.Google" Version="10.0.16" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.MicrosoftAccount" Version="10.0.16" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.Twitter" Version="10.0.16" />
 	</ItemGroup>
 
 </Project>

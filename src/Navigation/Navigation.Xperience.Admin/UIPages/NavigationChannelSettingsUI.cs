@@ -1,9 +1,10 @@
 ﻿using CMS.ContentEngine;
+using CMS.Core;
 using CMS.DataEngine;
 using Kentico.Xperience.Admin.Base;
 using Kentico.Xperience.Admin.Base.Forms;
 using Navigation.Models;
-using XperienceCommunity.ChannelSettings.Admin;
+using Navigation.UIPages;
 using XperienceCommunity.ChannelSettings.Admin.UI.ChannelCustomSettings;
 using XperienceCommunity.ChannelSettings.Repositories;
 
@@ -14,15 +15,16 @@ using XperienceCommunity.ChannelSettings.Repositories;
     templateName: TemplateNames.EDIT,
     order: UIPageOrder.NoOrder)]
 
-namespace XperienceCommunity.ChannelSettings.Admin
+namespace Navigation.UIPages
 {
     public class NavigationChannelSettingsExtender(Kentico.Xperience.Admin.Base.Forms.Internal.IFormItemCollectionProvider formItemCollectionProvider,
                                                                      IFormDataBinder formDataBinder,
                                                                      IChannelCustomSettingsRepository customChannelSettingsRepository,
                                                                      IChannelSettingsInternalHelper channelCustomSettingsInfoHandler,
-                                                                     IInfoProvider<ChannelInfo> channelInfoProvider)
+                                                                     IInfoProvider<ChannelInfo> channelInfoProvider,
+                                                                     IEventLogService eventLogService)
         // Change type below to your settings
-        : ChannelCustomSettingsPage<NavigationChannelSettings>(formItemCollectionProvider, formDataBinder, customChannelSettingsRepository, channelCustomSettingsInfoHandler, channelInfoProvider)
+        : ChannelCustomSettingsPage<NavigationChannelSettings>(formItemCollectionProvider, formDataBinder, customChannelSettingsRepository, channelCustomSettingsInfoHandler, channelInfoProvider, eventLogService)
     {
     }
 }

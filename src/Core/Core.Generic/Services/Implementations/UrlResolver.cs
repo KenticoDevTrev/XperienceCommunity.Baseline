@@ -32,7 +32,7 @@ namespace Core.Services.Implementations
         private Uri GetUri(string relativeUrl)
         {
             relativeUrl = !string.IsNullOrWhiteSpace(relativeUrl) ? relativeUrl : "/";
-            if (_httpContextAccessor.HttpContext.AsMaybe().TryGetValue(out var httpContext))
+            if (_httpContextAccessor.HttpContext.AsMaybe().TryGetValue(out var httpContext) && httpContext.Request.Host.HasValue)
             {
                 var request = httpContext.Request;
                 if(request.Host.Value.Contains(':') && int.TryParse(request.Host.Value.Split(':')[1], out var port))

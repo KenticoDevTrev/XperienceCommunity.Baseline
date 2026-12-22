@@ -1,10 +1,9 @@
 ﻿<Project>
 	<!-- Thanks to: https://lurumad.github.io/using-source-link-in-net-projects-and-how-to-configure-visual-studio-to-use-it -->
 	<PropertyGroup>
-		<NetCoreTargetVersion>net8.0</NetCoreTargetVersion>
-		<KXVersion>13.0.130</KXVersion>
-		<XByKVersion>31.0.0</XByKVersion>
-		<SourceLinkVersion>8.0.0</SourceLinkVersion>
+		<NetCoreTargetVersion>net10.0</NetCoreTargetVersion>
+		<XByKVersion>32.0.2</XByKVersion>
+		<SourceLinkVersion>10.0.0</SourceLinkVersion>
 	</PropertyGroup>
 	<PropertyGroup>
 		<Title>Kentico Xperience Baseline</Title>
@@ -14,9 +13,9 @@
 		<PackageIcon>icon.png</PackageIcon>
 		<PackageReadmeFile>readme.md</PackageReadmeFile>
 		<Authors>Trevor Fayas</Authors>
-		<Company>Hbs.Net and Movement Mortgage</Company>
-		<Description>The Baseline a set of Core Systems, Tools, and Structure to ensure a superior Kentico Website that's easy to migrate, for Kentico Xperience 13 and eventually Xperience by Kentico</Description>
-		<PackageTags>Kentico, KX13, XbyK, Xperience, Baseline, site template</PackageTags>
+		<Company>Kentico Dev Trev</Company>
+		<Description>The Baseline a set of Core Systems, Tools, and Structure to ensure a superior Kentico Website</Description>
+		<PackageTags>Kentico, XbyK, Xperience, Baseline, site template</PackageTags>
 		<PackageReleaseNotes>Working on getting the nuget packages built correctly</PackageReleaseNotes>
 	</PropertyGroup>
 	<PropertyGroup>

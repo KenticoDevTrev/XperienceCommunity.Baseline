@@ -269,7 +269,9 @@
         {
             if (value.HasNoValue)
             {
+                #pragma warning disable CS8601
                 val = (Maybe<TSpecificValType>.None).GetValueOrDefault();
+                #pragma warning restore CS8601
                 return false;
             }
             val = valueToGetIfTrue(value.Value);
