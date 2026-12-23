@@ -3,11 +3,9 @@
 Please see the below links.  
 
 ## Kentico Xperience 13 Notice
-While this Baseline was originally built in Kentico Xperience 13, the documentation is such that it assumes you'll be using Xperience by Kentico (as there aren't many reasons to not build in Xperience by Kentico at the point of writing this).
+While this Baseline was originally built in Kentico Xperience 13 (v2.0.0), the documentation is such that it assumes you'll be using Xperience by Kentico (as there aren't many reasons to not build in Xperience by Kentico at the point of writing this).
 
-I've included much of the Documentation for Kentico Xperience 13, however there are a couple small items that were exclusive to Kentico Xperience 13 that I won't be adding. **If you are building in Kentico Xperience 13**, please know that there are a couple features that are only in Kentico Xperience 13 that aren't documented here. [The Legacy Kentico Xperience 13 Documentation](https://github.com/HBSTech/Kentico13CoreBaseline/wiki) will have a fuller list, but this may have some items out of date.
-
-Likewise, some features listed in this documentation are only in the Xperience by Kentico version.  I'll do my best to highlight which are Xperience by Kentico only.
+If you wish to see Kentico Xperience 13 documentation, please see branch v2.0.0
 
 ## Overviews
 
@@ -22,12 +20,10 @@ Likewise, some features listed in this documentation are only in the Xperience b
 
 - [Overview](site/site-overview.md)
 - [Xperience by Kentico Installation](site/site-xbyk-setup.md)
-- [Kentico Xperience 13 Installation](site/site-kx13-setup.md)
 
 ## Core Module
 
 - [Installation (Xperience by Kentico)](core/core-installation-xbyk.md)
-- [Installation (Xperience by Kentico)](core/core-installation-kx13.md)
 - Developer Tools
   - [Maybe and Result Monads](core/core-maybe-result-monads.md)
   - [Identity Objects](core/core-identity-objects.md)
@@ -51,7 +47,6 @@ Likewise, some features listed in this documentation are only in the Xperience b
 ## Navigation Module
 
 - [Installation (Xperience by Kentico)](navigation/navigation-installation-xbyk.md)
-- [Installation (Kentico Xperience 13)](navigation/navigation-installation-kx13.md)
 - Developer Tools
   - [NavigationItem and Tag Helpers](navigation/navigation-navigation-item.md)
   - [Other Tools](navigation/navigation-other-tools.md)
@@ -67,7 +62,6 @@ Likewise, some features listed in this documentation are only in the Xperience b
 
 - [Overview](search/search-overview.md)
 - [Installation (Xperience by Kentico)](search/search-installation-xbyk.md)
-- [Installation (Kentico Xperience 13)](search/search-installation-kx13.md)
 - Developer Tools
   - [Other Tools](search/search-other-tools.md)
 - Features
@@ -78,7 +72,6 @@ Likewise, some features listed in this documentation are only in the Xperience b
 
 - [Overview and Htmx](account/account-overview.md)
 - [Installation (Xperience by Kentico)](account/account-installation-xbyk.md)
-- [Installation (Kentico Xperience 13)](account/account-installation-kx13.md)
 - Developer Tools
   - [User and Role Management](account/account-user-role-management.md)
   - [Fluent Validation](account/account-fluent-validation.md)
@@ -93,7 +86,6 @@ Likewise, some features listed in this documentation are only in the Xperience b
 
 - [Overview](tabbedpages/tabbedpages-overview.md)
 - [Installation (Xperience by Kentico)](tabbedpages/tabbedpages-installation-xbyk.md)
-- [Installation (Kentico Xperience 13)](tabbedpages/tabbedpages-installation-kx13.md)
 
 For Xperience by Kentico Only:
 
@@ -105,11 +97,5 @@ For Xperience by Kentico Only:
 ## Localization
 
 - [Installation (Xperience by Kentico)](localization/localization-installation-xbyk.md)
-- [Installation (Kentico Xperience 13)](localization/localization-installation-kx13.md)
 - Developer Tools
   - [Other Tools](localization/localization-other-tools.md)
-
-## Ecommerce (Kentico Xperience 13 Only)
-
-- [Installation (Kentico Xperience 13)](ecommerce/ecommerce-installation-kx13.md)
-- [Note on Xperience by Kentico](ecommerce/ecommerce-xbyk-note.md)

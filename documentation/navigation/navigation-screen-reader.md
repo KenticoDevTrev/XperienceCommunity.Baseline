@@ -4,7 +4,7 @@ Making your site accessible is not only noble, but also can land you in legal pr
 
 Along with an Accessibility quick navigation, you want your other navigations to be usable.
 
-For those who use Keyboard navigation, the Navigation module comes with a [ScreenReaderNavigationViewComponent](../../src/Navigation/Navigation.RCL/Components/Navigation/ScreenReaderNavigation/ScreenReaderNavigationViewComponent.cs) 
+For those who use Keyboard navigation, the Navigation module comes with a [ScreenReaderNavigationViewComponent](../../src/Navigation/Navigation.Xperience/Components/Navigation/ScreenReaderNavigation/ScreenReaderNavigationViewComponent.cs) 
 
 This component takes an array of Navigation Items, an ID, and optionally a shortcut Selector that will hook up the enter/space command and bring them to the first navigation item.
 

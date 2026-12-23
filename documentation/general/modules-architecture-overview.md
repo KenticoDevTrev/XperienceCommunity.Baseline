@@ -10,121 +10,71 @@ The Baseline was designed in a 'plug and play' mindset, featuring a Core module 
 - **Navigation**: Contains systems for Main Navigation, Secondary Navigations, Breadcrumb, and Sitemap handling.
 - **Account**: Contains systems for Site Member (Registration, Log In via Forms or Oath, Password Reset, 2-Factor Authentication, etc)
 - **Localization**: Contains additional helpers for Localized Categories
-- **Search**: Site Search Implementation (Lucene for both Kentico Xperience 13 and Xperience by Kentico).
+- **Search**: Site Search Implementation (Lucene).
 - **TabbedPages**: Systems to allow you to use Kentico's Page Builder to load other page's content within another page's rendering, often associated with a Tabbed Page
-- **Ecommerce**: Contains Ecommerce hookups.  Currently only for Kentico Xperience 13 until Xperience by Kentico gains Ecommerce support.
 
 ## Architecture of Modules
+
+The updated architecture is designed to be for Xperience by Kentico Only.
 Each Module contains (roughly) the following libraries, which are each separate packages (`XperienceCommunity.Baseline.LIBRARYNAME`)
 
 **NOTE**: Obviously, the Core module won't have the additional Core.____ reference, as itself is the Core Module.  All other modules though reference the Core.
 
 **Kentico Agnostic Libraries**
 
-These are the libraries shared between the Kentico Xperience 13 and Xperience by Kentico libraries, and have no references to Kentico itself.
+These are the libraries shared between the Xperience by Kentico libraries, and have no references to Kentico itself.  Not all modules have these, and they 
+primarily exist only if they have content that may be usable in an Xperience by Kentico Agnostic environment.
 
-- **____.Models**
-  -  Contains Models and Interfaces
+- **____.Generic.Models**
+  - Contains Models and Interfaces that are Xperience Agnostic (not all have these)
   - References:
-    - Core.Models
-- **____.Library**
-  - Contains any Kentico Agnostic Implementations, Code, Extensions, etc.
+    - Core.Generic.Models
+- **____.Generic**
+  - Contains any Kentico Agnostic Implementations, Code, Extensions, components, etc.
   - References:
-    - Core.Library
+    - Core.Generic
     - ____.Models
-- **____.RCL**
-  - Contains any Kentico Agnostic Tag Helpers, View Components, or related .Net Core MVC Items
-  - References:
-    - Core.RCL
-    - ____.Library
 
 **Kentico Specific Libraries**
 
 Along with the above, there will be Libraries which are Kentico Specific
 
-- **____.XperienceModels.[KX13|Xperience]**
-  - Contains the Generated code files for the types used to implement the main Module
+- **____.Xperience**
+  - Contains the Generated code files, Implementations, Tag Helpers, View Components, or any other Xperience specific items.
   - References:
-    - Core.XperienceModels.[KX13|Xperience]
-    - ____.XperienceModels.[KX13|Xperience]
-- **____.Library.[KX13|Xperience]**
-  - Contains the Implementation of the generic interfaces found in the ____.Models project
-  - Also can contain Kentico Version Specific helper interfaces and systems
+    - Core.Xperience
+- **____.Xperience.Admin**
+  - Admin customization items.  Not always applicable to every module.
   - References:
-    - Core.Library.[KX13|Xperience]
-    - ____.Models
-    - ____.Library
-    - ____.XperienceModels.[KX13|Xperience]
-- **____.RCL.[KX13|Xperience]**
-  - Contains Tag Helpers, View Components, or related .Net Core MVC Items, as well as DI extension methods for installation
-  - References:
-    - Core.RCL
-    - ____.RCL
-    - ____.Library.[KX13|Xperience]    
-- **____.Admin.Xperience**
-  - For Xperience only, this contains any Admin customizations
-  - References:
-    - Core.Library.Xperience
-    - ____.Library.Xperience and 
+    - Core.Xperience.Admin
+    - ____.Xperience
 
 ## Starting Site Architecture
 
-The Baseline also comes with a Starting Site that follows a similar structure.  Keep in mind that the amount of separation of concerns that mimics the Baseline structure is more important to Kentico Xperience 13 (so you can keep as much Kentico Agnostic for the upgrade) than necessarily for Xperience by Knentico.  However, it is still roughly easier to do test and such using Kentico Agnostic items (although Xperience's Model system is designed to be easy to fake and test).
+The Baseline also comes with a Starting Site that follows a similar structure.  There are some project separations, which are not 100% vital, and you could merge them together in their inheritance order if you wish.
 
-
-![image](../images/KX13-XbyK-Structure.png)
-
-*In the image above, The arrows show what they reference, not what references them.*
-
-- **Site.UniversalModels**
-  - Models, packages, and extension methods shared between both your MVC Site and Admin
-  - Was more important in Kentico Xperience 13 due to .net 2.0 requirement to share models between Site (.net Core) and Admin (.net 4.8)
-  - Should be Kentico Agnostic
-  - No references
 - **Site.Models**
   - Kentico Agnostic Models and Interfaces used in your Site
-  - The site version of the `____.Models` libraries
     - References
-      - Core.Models
-      - ____.Models (any number of the features)
-      - Site.UniversalModels
-- **Site.Library**
-  - Kentico Agnostic Implementations, Extension methods, etc.
-  - The site version of the `____.Library` libraries
+      - Core.Generic.Models
+      - ____.Generic.Models (any number of the features)
+- **Site.Xperience**
+  - Implementations, Extension, View Components, Tag Helpers concerning primarily Xperience items.
   - References
-    - Core.Library
-    - ____.Library (any number of features)
     - Site.Models
-- **Site.Components**
-  - Kentico Agnostic Components (View Components, Tag Helpers, Etc)
-  - The site version of the `____.RCL` libraries
-    - References
-      - Core.RCL
-      - ____.RCL (any number of the features)
-      - Site.Library
-- **XperienceModels**
-  - Your Kentico generated models
-  - The site version of the `____.XperienceModels.[KX13|Xperience]` libraries
-  - References
-    - Core.XperienceModels.[KX13|Xperience]
-    - ____.XperienceModels.[KX13|Xperience]
-    - Site.UniversalModels
-- **XperienceAdmin** (Xperience by Kentico Only)
+    - Kentico.Xperience.WebApp
+    - Core.Xperience
+    - ____.Xperience (any number of features)
+- **XperienceAdmin**
   - Admin Customizations
-  - The site version of the `____.Admin.Xperience`
   - References
-    - Core.Admin.Xperience
-    - ____.Admin.Xperience
-    - XperienceModels (KX13 or XbyK) OR Site.Library.Xperience (XbyK only - If you wish to have more shared libraries)
+    - Site.Xperience
+    - Kentico.Xperience.Admin
+    - Core.Xperience.Admin
+    - ____.Xperience.Admin
 - **MVC**
-  - The main project, since `IServiceCollection` and Middleware hookups are here
-  - The site version of the` ____.RCL.[KX13|Xperience]` libraries
+  - The main project, contains more site focused Features, middleware hookups, etc.
   - Features, Page Templates, Implementation code, etc can all go here if you wish.
     - References
-      - Core.RCL.[KX13|Xperience]
-      - ____.RCL.[KX13|Xperience] (any number of the features)
-      - Site.Components
-      - XperienceModels
-      - XperienceAdmin (Xperience by Kentico Only)
-    
-Feel free to structure things however you wish for the site, as long as the main project **MVC** references the `Core.RCL.[KX13|Xperience]` and any of the `____.RCL.[KX13|Xperience]` packages, you will be set.
+      - Site.Xperience
+      - XperienceAdmin

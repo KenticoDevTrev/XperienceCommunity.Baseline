@@ -30,7 +30,7 @@ builder.Services.AddBaselineNavigation(new Navigation.Models.BaselineNavigationO
 // builder.Services.AddScoped<ISiteMapCustomizationService, CustomSitemapCustomizationService>();
 ```
 
-Lastly, if you wish to use the Navigation's built in [SitemapController](../../src/Navigation/Navigation.RCL/Features/Sitemap/SiteMapController.cs), you can use the `WebApplication.UseSitemapRoute` extension (with optional sitemap patterns).
+Lastly, if you wish to use the Navigation's built in [SitemapController](../../src/Navigation/Navigation.Xperience/Features/Sitemap/SiteMapController.cs), you can use the `WebApplication.UseSitemapRoute` extension (with optional sitemap patterns).
 
 ```csharp
 // BASELINE CUSTOMIZATION - Navigation - Enable Sitemap here

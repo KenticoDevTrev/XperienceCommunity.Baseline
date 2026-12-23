@@ -12,10 +12,6 @@ Each features these options:
 4. First Child (optionally of a specified page type)
 5. For any redirect, If to use a Permanent Redirect (301) or not.
 
-## Kentico Xperience 13
-
-For Kentico Xperience 13, it uses the [Xperience Page Navigation Redirect](https://github.com/wiredviews/xperience-page-navigation-redirects) system which you can enable.  You do need to configure this i believe yourself.
-
 ## Xperience by Kentico
 
 For Xperience by Kentico, there is an `IBaseRedirect` reusable schema that you can apply to any Web Page Type Class, and the baseline middleware will detect this and operate as configured.  

@@ -1,6 +1,6 @@
 # Page Metadata
 
-Web Pages need metadata in order help search enginers and users find and share your pages.
+Web Pages need metadata in order help search engineers and users find and share your pages.
 
 The Baseline has a `PageMetaData` model and various retrieval systems to help get and render this information, in many cases automatically.
 
@@ -24,26 +24,7 @@ Since Xperience by Kentico doesn't have the Metadata OOB, the baseline includes 
 
 ## IMetaDataRepository
 
-This retriever allows you to get the current page or the specified page's MetaData.  There is an optional Thumbnail property that you can set to add the thumbnail, since SEO image was not readily available OOB in KX13, and in many cases this image may be something custom with each content type (ie a Blog Article's Hero Image, or a Product's image).
-
-### Kentico Xperience 13
-
-Data is retrieved through a fallback:
-
-1. Check DocumentCustomData for...
-    - MetaData_ThumbnailSmall
-    - MetaData_Keywords
-    - MetaData_Description
-    - MetaData_Title
-    - MetaData_NoIndex
-2. Then, if nothing there, fall back to...
-    - CMS_Document.DocumentPageKeyWords
-    - CMS_Document.DocumentPageDescription
-    - CMS_Document.DocumentPageTitle
-3. Lastly, if no PageTitle, it would fall back to...
-    - CMS_Document.DocumentName
-
-It would use the UrlRetriever to get the Relative Url as the canonical link.
+This retriever allows you to get the current page or the specified page's MetaData.  There is an optional Thumbnail property that you can set to add the thumbnail, and in many cases this image may be something custom with each content type (ie a Blog Article's Hero Image, or a Product's image).
 
 ### Xperience by Kentico
 

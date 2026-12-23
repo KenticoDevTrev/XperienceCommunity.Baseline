@@ -1,6 +1,6 @@
 # Error Pages
 
-The Baseline comes with an [HttpErrorsController](../../src/Core/Core.RCL/Features/HttpErrors/HttpErrorsController.cs) for 404, 403, 500, and any other error types.
+The Baseline comes with an [HttpErrorsController](../../src/Core/Core.Generic/Features/HttpErrors/HttpErrorsController.cs) for 404, 403, 500, and any other error types.
 
 ## Configure
 

@@ -45,10 +45,10 @@ You also have the ability to modify the `_____Options` for the various OAuth pro
 
 ## Retrieving configuration and executing them
 
-A sample of how this works can be seen in the [LogInViewComponent](../../src/Account/Account.RCL/Features/Account/LogIn/LogInViewComponent.cs) and it's view [LogIn.cshtml](../../src/Account/Account.RCL/Features/Account/LogIn/LogIn.cshtml)
+A sample of how this works can be seen in the [LogInViewComponent](../../src/Account/Account.Xperience/Features/Account/LogIn/LogInViewComponent.cs) and it's view [LogIn.cshtml](../../src/Account/Account.Xperience/Features/Account/LogIn/LogIn.cshtml)
 
 Use the `ISignInManagerService.GetExternalAuthenticationSchemesAsync()` to retrieve the External Login Providers.
 
-Loop through and put in the Provider Name you want to use, this will post to the [LogInController.ExternalLogIn](../../src/Account/Account.RCL/Features/Account/LogIn/LogInController.cs), which will configure and return the challenge.
+Loop through and put in the Provider Name you want to use, this will post to the [LogInController.ExternalLogIn](../../src/Account/Account.Xperience/Features/Account/LogIn/LogInController.cs), which will configure and return the challenge.
 
-Upon authenticating, it will redirect to the [LogInController.ExternalLogInCallback](../../src/Account/Account.RCL/Features/Account/LogIn/LogInController.cs) and handle the information, validating the Oath and allowing you to perform the login/registration
+Upon authenticating, it will redirect to the [LogInController.ExternalLogInCallback](../../src/Account/Account.Xperience/Features/Account/LogIn/LogInController.cs) and handle the information, validating the Oath and allowing you to perform the login/registration

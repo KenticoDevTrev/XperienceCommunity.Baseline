@@ -1,6 +1,6 @@
 # Baseline Indexing Strategy (Xperience by Kentico)
 
-The Search (Lucene) module comes with an Indexing Strategy that helps replicate a similar 'feel' as in Kentico versions past.  The [BaselineBaseMetadataIndexingStrategy](../../src/Search/Search.Library.Xperience.Lucene/IndexStrategies/BaselineBaseMetadataIndexingStrategy.cs) looks for any page that inherits the `IBaseMetadata`
+The Search (Lucene) module comes with an Indexing Strategy that helps replicate a similar 'feel' as in Kentico versions past.  The [BaselineBaseMetadataIndexingStrategy](../../src/Search/Search.Xperience.Lucene/IndexStrategies/BaselineBaseMetadataIndexingStrategy.cs) looks for any page that inherits the `IBaseMetadata`
 
 
 1. Attempts to retrieve and web pages that have the `IBaseMetadata` and/or `IXperienceCommunityMemberPermissionConfiguration` reusable schemas

@@ -2,11 +2,9 @@
 
 The Baseline comes included with the [XperienceCommunity.Authorization](https://github.com/KenticoDevTrev/KenticoAuthorization) System, which can validate the current user against the requested Controller Routes or Pages served by the Page Builder.
 
-For Kentico Xperience 13 this uses the Out of the Box Permissions system.
-
-For Xperience by Kentico, this currently uses my [XperienceCommunity.MemberRoles](https://github.com/KenticoDevTrev/MembershipRoles_Temp) system.
-
 Please see documentation on [the Usage of the Authorization system](https://github.com/KenticoDevTrev/KenticoAuthorization?tab=readme-ov-file#usage).
+
+Kentico has also released it's own Web Page Authorization logic, which i believe is baked in without any additional configuration other than what is already outlined in this documentation.
 
 ## Integrations with other Systems
 

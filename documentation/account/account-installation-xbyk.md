@@ -95,10 +95,9 @@ Here on the other hand, is the **KENTICO DEFAULT** hookup:
 /// <typeparam name="TUser"></typeparam>
 /// <typeparam name="TRole"></typeparam>
 /// <param name="builder"></param>
-public static void AddStandardKenticoIdentity<TUser, TRole>(WebApplicationBuilder builder) where TUser : ApplicationUser, new() where TRole : TagApplicationUserRole, new()
+public static void AddStandardKenticoIdentity<TUser, TRole>(WebApplicationBuilder builder) where TUser : ApplicationUser, new() where TRole : ApplicationRole, new()
 {
     // Adds and configures ASP.NET Identity for the application
-    // XperienceCommunity.MemberRoles, make sure Role is TagApplicationUserRole or an inherited member here
     builder.Services.AddIdentity<TUser, TRole>(options => {
         // Ensures that disabled member accounts cannot sign in
         options.SignIn.RequireConfirmedAccount = true;
@@ -114,8 +113,10 @@ public static void AddStandardKenticoIdentity<TUser, TRole>(WebApplicationBuilde
         options.Password.RequiredUniqueChars = 3;
     })
         .AddUserStore<ApplicationUserStore<TUser>>()
-        .AddMemberRolesStores<TUser, TRole>() // XperienceCommunity.MemberRoles
+        .AddUserStore<ApplicationUserStore<TUser>>()
+        .AddRoleStore<ApplicationRoleStore<TRole>>()
         .AddUserManager<UserManager<TUser>>()
+        .AddRoleManager<RoleManager<TRole>>()
         .AddSignInManager<SignInManager<TUser>>();
 
     // Adds authorization support to the app

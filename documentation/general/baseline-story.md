@@ -34,3 +34,12 @@ As Xperience by Kentico finally started to mature, and the database structures s
 
 ### Version 2.3+ - Xperience by Kentico with Kentico Xperience 13 MVC .Net Core Support
 Finally, the time came for me to implement the Baseline in Xperience by Kentico.  At this time I had become the owner of [Physics Classroom](https://www.physicsclassroom.com) and had the freedom to spend the 100-200 hours to rebuild all the core systems.  **This was not easy** was there were systems that Xperience by Kentico didn't have that I had to create myself (such as Member Roles).  But, after a final push on December 21st (ending at 3am on Dec 22nd), I finally finished and published the NuGet packages.
+
+### Version 3 - Xperience by Kentico ONLY
+Version 3 was built in December 2026, and finally removed Kentico 13 from it's implementations.  This allowed us to greatly simplify the structure, remove Obsolete methods, as well as upgrade to .net 10 and Xperience Refresh 32.0.2.
+
+#### Version 3.0.0 - Older MemberRoleTag support
+With Refresh 31.3 in March 23, 2026, Kentico finally introduced their own Member Roles system.  Before this, we leveraged a custom XperienceCommunity.MemberRole package which used Tags and other tables to handle this.  Version 3.0.0 is a .net 10 (Xperience 32.0.2) version of the Baseline that supports both Kentico's MemberRoles and the XperienceCommunity.MemberRoles, and is ONLY meant to support those needing to move to .net 10 but haven't rebuilt the code to use Xperience's built in MemberRoles.
+
+#### Version 3.1.0+
+This is the newest supported version, and updated it's code to use the built in Member Roles.  I hope to keep this up to date with upcoming refreshes, but now pretty much all this only contains additional features to make your site building better.  Xperience by Kentico really has the rest built in now!

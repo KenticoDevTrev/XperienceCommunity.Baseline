@@ -22,7 +22,7 @@ builder.Services.AddScoped<IBreadcrumbRepository, MyCustomBreadcrumbRepository>(
 
 ## Options, Actions, Generics and Optional Properties
 
-Many of the `IServiceCollection.AddBaseline____` methods contain options and Action parameters to configure the options that control the baseline functionality.  Leverage these to adjust the configuration points the Baseline exposes.  These are primarily available in Xperience by Kentico more so than Kentico Xperience 13 since Kentico Xperience 13 often had built-in locations and ways of performing actions (ex: Categories, Media Files, Meta Data, etc), where as Xperience by Kentico is much more open to your own way of doing things.
+Many of the `IServiceCollection.AddBaseline____` methods contain options and Action parameters to configure the options that control the baseline functionality.  Leverage these to adjust the configuration points the Baseline exposes.
 
 Additionally, some classes leverage [C# Generics](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/generics) in order for you to use your own type or include a property of your own type.  
 
@@ -30,9 +30,9 @@ The `Account` module hookup requires you to set the `TUser` and `TRole` types, a
 
 Some models have an optional property which is intended for you to store any customization models you wish.  
 
-The [PageIdentity](../../src/Core/Core.Models/Models/PageIdentity.cs) has a Generic version which exposes a `T Data` property, so you can append any data you wish to the PageIdentity that you pass along (such as data from the Page's model itself).  
+The [PageIdentity](../../src/Core/Core.Generic.Models/Models/PageIdentity.cs) has a Generic version which exposes a `T Data` property, so you can append any data you wish to the PageIdentity that you pass along (such as data from the Page's model itself).  
 
-The [User](../../src/Core/Core.Models/Models/User.cs) class has an `public Maybe<IUserMetadata> MetaData {get; init;} = Maybe.None;` which you can fill with any class that inherits the `IUserMetadata` (an empty interface).  This allows you to extend the model without creating your own.
+The [User](../../src/Core/Core.Generic.Models/Models/User.cs) class has an `public Maybe<IUserMetadata> MetaData {get; init;} = Maybe.None;` which you can fill with any class that inherits the `IUserMetadata` (an empty interface).  This allows you to extend the model without creating your own.
 
 ## View Overrides
 

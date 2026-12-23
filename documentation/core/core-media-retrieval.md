@@ -48,5 +48,5 @@ In order to get
 
 ## IMediaRepository
 
-The `IMediaRepository` class provides easy helpers to get Content Item Assets and Media Files by their GUID identifier.  This is useful especially if you parse the Guid from a Media URL (see [StringExtensions.ParseGuidFrom____Url](../../src/Core/Core.Models/Extensions/StringExtensions.cs)), you can get the MediaItem and it's metadata.
+The `IMediaRepository` class provides easy helpers to get Content Item Assets and Media Files by their GUID identifier.  This is useful especially if you parse the Guid from a Media URL (see [StringExtensions.ParseGuidFrom____Url](../../src/Core/Core.Generic.Models/Extensions/StringExtensions.cs)), you can get the MediaItem and it's metadata.
 

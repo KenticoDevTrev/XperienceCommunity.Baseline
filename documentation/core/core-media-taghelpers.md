@@ -1,7 +1,7 @@
 # Media Tag Helpers
 
-The Baseline has a couple handy Tag Helpers, mainly those found in the [ImageTagHelpers](../../src/Core/Core.RCL/TagHelpers/ImageTagHelper.cs) and 
-[OptimizedPictureTagHelper](../../src/Core/Core.RCL/TagHelpers/OptimizedPictureTagHelper.cs).
+The Baseline has a couple handy Tag Helpers, mainly those found in the [ImageTagHelpers](../../src/Core/Core.Generic/TagHelpers/ImageTagHelper.cs) and 
+[OptimizedPictureTagHelper](../../src/Core/Core.Generic/TagHelpers/OptimizedPictureTagHelper.cs).
 
 These help you accomplish various Performance and Accessibility metrics on your site.
 
@@ -9,7 +9,10 @@ These help you accomplish various Performance and Accessibility metrics on your 
 
 These tag helpers are in the Core.RCL package, so you can add them via:
 
-`@addTagHelper *, XperienceCommunity.Baseline.Core.RCL`
+```
+@addTagHelper *, XperienceCommunity.Baseline.Core.Generic
+@addTagHelper *, XperienceCommunity.Baseline.Core.Xperience
+```
 
 ## Image profiles System
 

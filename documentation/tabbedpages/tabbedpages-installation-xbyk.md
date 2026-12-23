@@ -61,4 +61,4 @@ builder.Services.AddKentico(features => {
 
 ## Customization
 
-The Tabs render as just the editable area, so you normally wouldn't customize them.  You may want to just not use the Tab Parent and use your own Page Type and make a template [that performs the same logic](../../src/TabbedPages/TabbedPages.RCL.Xperience/Features/TabParent/TabParent.cshtml).
+The Tabs render as just the editable area, so you normally wouldn't customize them.  You may want to just not use the Tab Parent and use your own Page Type and make a template [that performs the same logic](../../src/TabbedPages/TabbedPages.Xperience/Features/TabParent/TabParent.cshtml).

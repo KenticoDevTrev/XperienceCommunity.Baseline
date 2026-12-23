@@ -23,7 +23,7 @@ npm install XperienceCommunity.Baseline.Search.Admin.Xperience.Lucene
 
 On your IServiceCollection call the `AddBaselineSearch`, `AddBaselineSearchRCL`, and `AddBaselineSearchLucene` along with configurations.
 
-You may also opt to add your own `IBaselineSearchLuceneCustomizations` to take a Search Text and index and generate your own Query.  An exaple is given in the default implementation [BaselineSearchLuceneCustomizations](../../src/Search/Search.Library.Xperience.Lucene/Services/Implementations/BaselineSearchLuceneCustomizations.cs).
+You may also opt to add your own `IBaselineSearchLuceneCustomizations` to take a Search Text and index and generate your own Query.  An exaple is given in the default implementation [BaselineSearchLuceneCustomizations](../../src/Search/Search.Xperience.Lucene/Services/Implementations/BaselineSearchLuceneCustomizations.cs).
 
 ```csharp
 // BASELINE CUSTOMIZATION - Search - Add your search implementation here and inject ISearchRepository implementation

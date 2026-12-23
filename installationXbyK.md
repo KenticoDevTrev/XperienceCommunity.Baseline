@@ -1,6 +1,6 @@
 # Installation for XbyK
 
-Below is a quick and dirty installation.  I'll update it and provide better documentation soon, however it's 3:08am and i'm a little tired.
+Below is a quick and dirty installation.  You can also look at the documentation for a more fuller explenation of features.
 
 1. Clone the Repository and retrieve the [starting-site/xbyk](https://github.com/KenticoDevTrev/XperienceCommunity.Baseline/tree/master/starting-site/xbyk) folder (you can get rid of the rest)
 2. Go into the **FrontEndDev** folder, and run the following commands to rebuild the css/js (requires Node.js, i have 20.17 but should work on latest)

@@ -2,7 +2,7 @@
 
 In some cases, navigations are benefited by having some sort of 'indicator' of what page on the navigation you are currently on.
 
-[NavigationPageSelectorTagHelper](../../src/Navigation/Navigation.RCL/TagHelpers/NavigationItemClassTagHelper.cs) is a special tag helper that adds a simple javascript snippet that does the following:
+[NavigationPageSelectorTagHelper](../../src/Navigation/Navigation.Xperience/TagHelpers/NavigationItemClassTagHelper.cs) is a special tag helper that adds a simple javascript snippet that does the following:
 
 1. Will look for a `li` element matching the given (`x-current-page-path`) or the current page (`IPageContextRepository.GetCurrentPageAsync`)'s href or path, under the provided `x-parent-class`
 2. If it finds it, it will add the css class `active` on it, as well as set the `aria-current=page` for screen readers
