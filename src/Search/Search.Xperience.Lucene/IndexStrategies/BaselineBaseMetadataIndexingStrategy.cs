@@ -17,9 +17,7 @@ using System.Data;
 namespace Search.IndexStrategies
 {
     public class BaselineBaseMetadataIndexingStrategy(
-        IContentQueryExecutor queryExecutor,
         IProgressiveCache progressiveCache,
-        IContentQueryModelTypeMapper contentQueryModelTypeMapper,
         IMetaDataWebPageDataContainerConverter metaDataWebPageDataContainerConverter,
         BaselineSearchLuceneWebCrawlerService baselineSearchLuceneWebCrawlerService,
         BaselineSearchLuceneWebScraperSanitizer baselineSearchLuceneWebScraperSanitizer,
@@ -27,9 +25,7 @@ namespace Search.IndexStrategies
         IContentRetriever contentRetriever
         ) : DefaultLuceneIndexingStrategy
     {
-        private readonly IContentQueryExecutor _queryExecutor = queryExecutor;
         private readonly IProgressiveCache _progressiveCache = progressiveCache;
-        private readonly IContentQueryModelTypeMapper _contentQueryModelTypeMapper = contentQueryModelTypeMapper;
         private readonly IMetaDataWebPageDataContainerConverter _metaDataWebPageDataContainerConverter = metaDataWebPageDataContainerConverter;
         private readonly BaselineSearchLuceneWebCrawlerService _baselineSearchLuceneWebCrawlerService = baselineSearchLuceneWebCrawlerService;
         private readonly BaselineSearchLuceneWebScraperSanitizer _baselineSearchLuceneWebScraperSanitizer = baselineSearchLuceneWebScraperSanitizer;

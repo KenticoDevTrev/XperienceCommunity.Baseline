@@ -2,7 +2,6 @@
 using CMS.Core;
 using CMS.Websites;
 using Kentico.Content.Web.Mvc.Routing;
-using MVCCaching;
 
 namespace Core.Repositories.Implementation
 {

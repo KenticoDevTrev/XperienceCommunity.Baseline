@@ -1,21 +1,9 @@
-﻿using CMS.ContentEngine;
-using CMS.Core;
-using CMS.EventLog;
-using CMS.Helpers;
+﻿using CMS.Core;
 using CMS.Websites;
 using CMS.Websites.Routing;
-using Core.Enums;
-using Core.Models;
-using Core.Repositories;
-using Core.Repositories.Implementation;
-using Core.Services;
-using CSharpFunctionalExtensions;
 using Generic;
 using Kentico.Content.Web.Mvc;
 using Microsoft.AspNetCore.Http;
-using MVCCaching;
-using XperienceCommunity.MVCCaching.Implementations;
-using XperienceCommunity.QueryExtensions.ContentItems;
 
 namespace Core.Middleware
 {
@@ -24,16 +12,16 @@ namespace Core.Middleware
         private readonly RequestDelegate _next = next;
 
         // IMessageWriter is injected into InvokeAsync
-        public async Task InvokeAsync(HttpContext httpContext, 
-                                      IPageContextRepository pageContextRepository, 
-                                      IUrlResolver urlResolver, 
-                                      IWebsiteChannelContext websiteChannelContext, 
-                                      ISiteRepository siteRepository, 
-                                      IContentQueryExecutor contentQueryExecutor,
+        public async Task InvokeAsync(HttpContext httpContext,
+                                      IPageContextRepository pageContextRepository,
+                                      IUrlResolver urlResolver,
+                                      IWebsiteChannelContext websiteChannelContext,
+                                      ISiteRepository siteRepository,
                                       ICacheRepositoryContext cacheRepositoryContext,
                                       IProgressiveCache progressiveCache,
                                       ICacheDependencyScopedBuilderFactory cacheDependencyBuilderFactory,
-                                      IEventLogService eventLogService)
+                                      IEventLogService eventLogService,
+                                      IContentRetriever contentRetriever)
         {
             try {
                 if ((await pageContextRepository.GetCurrentPageAsync<IBaseRedirect>()).TryGetValue(out var redirectPage)
@@ -74,25 +62,25 @@ namespace Core.Middleware
                                 }
                                 var childQuery = new ContentItemQueryBuilder();
                                 if (!string.IsNullOrWhiteSpace(baseRedirect.PageFirstChildClassName)) {
-                                    childQuery.ForContentType(baseRedirect.PageFirstChildClassName, query => query
-                                        .ForWebsite(siteRepository.ChannelNameById(redirectPage.ChannelID))
+                                    return (await contentRetriever.RetrievePagesOfContentTypes<IWebPageFieldsSource>([baseRedirect.PageFirstChildClassName], new RetrievePagesOfContentTypesParameters() {
+                                        ChannelName = siteRepository.ChannelNameById(redirectPage.ChannelID),
+                                        LanguageName = redirectPage.Culture,
+                                        IsForPreview = cacheRepositoryContext.PreviewEnabled()
+                                    }, query => query
+                                        .OrderBy(nameof(WebPageFields.WebPageItemOrder))
                                         .Where(where => where.WhereEquals(nameof(WebPageFields.WebPageItemParentID), redirectPage.PageID))
-                                        .OrderByWebpageItemOrder()
                                         .TopN(1)
-                                        )
-                                        .InLanguage(redirectPage.Culture);
-                                } else {
-                                    childQuery.ForContentTypes(query => query
-                                        .ForWebsite(true)
-                                        ).Parameters(parameters => parameters
-                                            .Where(where => where.WhereEquals(nameof(WebPageFields.WebPageItemParentID), redirectPage.PageID))
-                                            .OrderBy(nameof(WebPageFields.WebPageItemOrder))
-                                            .TopN(1)
-                                        )
-                                        .InLanguage(redirectPage.Culture);
+                                    , new RetrievalCacheSettings($"FindFirstChildForRedirect", TimeSpan.Zero))).FirstOrMaybe();
                                 }
-
-                                return (await contentQueryExecutor.GetMappedWebPageResult<IWebPageFieldsSource>(childQuery, new ContentQueryExecutionOptions().WithPreviewModeContext(cacheRepositoryContext))).FirstOrMaybe();
+                                return (await contentRetriever.RetrieveAllPages<IWebPageFieldsSource>(new() {
+                                    ChannelName = siteRepository.ChannelNameById(redirectPage.ChannelID),
+                                    LanguageName = redirectPage.Culture,
+                                    IsForPreview = cacheRepositoryContext.PreviewEnabled()
+                                }, query => query
+                                    .Where(where => where.WhereEquals(nameof(WebPageFields.WebPageItemParentID), redirectPage.PageID))
+                                    .OrderBy(nameof(WebPageFields.WebPageItemOrder))
+                                    .TopN(1)
+                                , new RetrievalCacheSettings($"FindFirstChildForRedirect", TimeSpan.Zero))).FirstOrMaybe();
                             }, new CacheSettings(CacheMinuteTypes.Medium.ToDouble(), "FindFirstChildForRedirect", baseRedirect.PageFirstChildClassName, redirectPage.PageID, redirectPage.ChannelID, redirectPage.Culture));
 
                             if (results.TryGetValue(out var foundChildPage)
@@ -114,7 +102,7 @@ namespace Core.Middleware
                             break;
                     }
                 }
-            } catch(Exception ex) {
+            } catch (Exception ex) {
                 eventLogService.LogException("BaseRedirectMiddleware", "ERROR", ex);
             }
             await _next(httpContext);

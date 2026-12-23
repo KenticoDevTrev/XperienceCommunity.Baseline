@@ -25,7 +25,7 @@ namespace Navigation.Repositories.Implementations
         IProgressiveCache progressiveCache,
         IWebsiteChannelContext websiteChannelContext,
         ICacheRepositoryContext cacheRepositoryContext,
-        IContentQueryExecutor contentQueryExecutor,
+        IContentRetriever contentRetriever,
         IContentItemLanguageMetadataRepository contentItemLanguageMetadataRepository
         ) : IBreadcrumbRepository
     {
@@ -37,7 +37,7 @@ namespace Navigation.Repositories.Implementations
         private readonly IProgressiveCache _progressiveCache = progressiveCache;
         private readonly IWebsiteChannelContext _websiteChannelContext = websiteChannelContext;
         private readonly ICacheRepositoryContext _cacheRepositoryContext = cacheRepositoryContext;
-        private readonly IContentQueryExecutor _contentQueryExecutor = contentQueryExecutor;
+        private readonly IContentRetriever _contentRetriever = contentRetriever;
         private readonly IContentItemLanguageMetadataRepository _contentItemLanguageMetadataRepository = contentItemLanguageMetadataRepository;
 
         public Task<BreadcrumbJsonLD> BreadcrumbsToJsonLDAsync(IEnumerable<Breadcrumb> breadcrumbs, bool excludeFirst = true)
@@ -119,32 +119,34 @@ namespace Navigation.Repositories.Implementations
                 if (cs.Cached) {
                     cs.CacheDependency = builder.GetCMSCacheDependency();
                 }
-                var itemBuilder = new ContentItemQueryBuilder().ForContentTypes(query => {
-                    query.ForWebsite(channelName, PathMatch.Section("/"), includeUrlPath: true);
-                    if (validClassNames.Length != 0) {
-                        query.OfContentType(validClassNames);
-                    }
-                })
-                .WithCultureContext(_cacheRepositoryContext);
-
-                var results = await _contentQueryExecutor.GetWebPageResult(itemBuilder, x => x, new ContentQueryExecutionOptions().WithPreviewModeContext(_cacheRepositoryContext));
+                var results = validClassNames.Length != 0 ? await _contentRetriever.RetrievePagesOfContentTypes<IWebPageFieldsSource>(validClassNames, new RetrievePagesOfContentTypesParameters() {
+                    ChannelName = channelName,
+                    PathMatch = PathMatch.Section("/"),
+                    IncludeUrlPath = true,
+                    LanguageName = _cacheRepositoryContext.CurrentCulture(),
+                    UseLanguageFallbacks = true,
+                    IsForPreview = _cacheRepositoryContext.PreviewEnabled(),
+                    IncludeContentTypeFields = false
+                }) : await _contentRetriever.RetrieveAllPages<IWebPageFieldsSource>(new RetrieveAllPagesParameters() {
+                    ChannelName = channelName,
+                    PathMatch = PathMatch.Section("/"),
+                    IncludeUrlPath = true,
+                    LanguageName = _cacheRepositoryContext.CurrentCulture(),
+                    UseLanguageFallbacks = true,
+                    IsForPreview = _cacheRepositoryContext.PreviewEnabled(),
+                    IncludeContentTypeFields = false
+                });
 
                 var webPageItemIDToBreadcrumbWithParent = new Dictionary<int, Tuple<Breadcrumb, int>>();
 
-                var groupedResults = results.GroupBy(x => x.WebPageItemID);
+                var groupedResults = results.GroupBy(x => x.SystemFields.WebPageItemID);
                 foreach (var item in groupedResults) {
-
                     var x = item.First();
-                    // Getting WebPageItemID blew up for items without a parent...
-                    // TODO: Undo this insane hackery when they fix the null exception...
-                    int parentId = 0;
-                    if (x.TryGetValue(nameof(WebPageFields.WebPageItemParentID), out int? parentIdVal) && parentIdVal.HasValue) {
-                        parentId = parentIdVal.Value;
-                    }
+                    int parentId = x.SystemFields.WebPageItemParentID;
 
                     var linkText = "";
                     try {
-                        linkText = x.TryGetValue(nameof(IBaseMetadata.MetaData_PageName), out string menuName) ? menuName : "";
+                        linkText = x is IBaseMetadata baseMetaData ? baseMetaData.MetaData_PageName : string.Empty;
                     } catch (Exception) {
                         // if try get value throws an exception (page doesn't inherit the BaseMetadata i suppose)
                     }
@@ -153,7 +155,7 @@ namespace Navigation.Repositories.Implementations
                         linkText = languageMetadata.ContentItemLanguageMetadataDisplayName;
                     }
 
-                    webPageItemIDToBreadcrumbWithParent.Add(item.Key, new Tuple<Breadcrumb, int>(new Breadcrumb(linkText: linkText.AsNullOrWhitespaceMaybe().GetValueOrDefault(x.WebPageItemName), linkUrl: $"/{x.WebPageUrlPath}"), parentId));
+                    webPageItemIDToBreadcrumbWithParent.Add(item.Key, new Tuple<Breadcrumb, int>(new Breadcrumb(linkText: linkText.AsNullOrWhitespaceMaybe().GetValueOrDefault(x.SystemFields.WebPageItemName), linkUrl: $"/{x.SystemFields.WebPageUrlPath}"), parentId));
                 }
                 return webPageItemIDToBreadcrumbWithParent;
 

@@ -257,23 +257,6 @@ namespace Navigation.Repositories.Implementations
                 }
 
                 return mixedPages;
-                 /*
-                // Include content type fields if there is an order or where condition as it may be part of it.
-                var navQueryBuilder = new ContentItemQueryBuilder().ForContentTypes(query => query
-                            .ForWebsite(_websiteChannelContext.WebsiteChannelName, pathMatch, true)
-                        //.WithWebPageData(includeUrlPath: true)
-                        )
-                        .Parameters(query => {
-                            query.Where(where =>
-                                where.If(contentTypeIds.Count != 0, where => where.WhereIn(nameof(ContentItemFields.ContentItemContentTypeID), contentTypeIds))
-                            );
-                            if (topN > 0) {
-                                query.TopN(topN);
-                            }
-                            query.OrderBy(nameof(WebPageFields.WebPageItemOrder));
-                        })
-                    .WithCultureContext(_cacheRepositoryContext);
-                return await _contentQueryExecutor.GetWebPageResult(navQueryBuilder, x => x, new ContentQueryExecutionOptions().WithPreviewModeContext(_cacheRepositoryContext));*/
             }, new CacheSettings(CacheMinuteTypes.VeryLong.ToDouble(), "GetSecondaryNavigationItemsAsync", _cacheRepositoryContext.GetCacheKey(), startingPath, pathType.ToString(), _websiteChannelContext.WebsiteChannelName, string.Join(",", pageTypesToSelect.GetValueOrDefault([])), nestingLevel, topN));
         }
 
@@ -316,15 +299,6 @@ namespace Navigation.Repositories.Implementations
                         LanguageName = _cacheRepositoryContext.CurrentCulture(),
                         IsForPreview = _cacheRepositoryContext.PreviewEnabled()
                     });
-                    /*
-                    var automaticItemsQueryBuilder = new ContentItemQueryBuilder().ForContentTypes(query => query
-                            .ForWebsite(_websiteChannelContext.WebsiteChannelName, includeUrlPath: true)
-                        )
-                        .Parameters(query => query
-                            .Where(where => where.WhereIn(nameof(WebPageFields.WebPageItemGUID), automaticNavWebPageGuids))
-                        )
-                        .WithCultureContext(_cacheRepositoryContext);
-                    var relatedNavItems = await _contentQueryExecutor.GetWebPageResult(automaticItemsQueryBuilder, x => x, new ContentQueryExecutionOptions().WithPreviewModeContext(_cacheRepositoryContext));*/
                     additionalItemDictionary = relatedNavItems.ToDictionary(key => key.SystemFields.WebPageItemGUID, value => value);
                 }
 

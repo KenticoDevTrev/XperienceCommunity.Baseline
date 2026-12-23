@@ -231,7 +231,7 @@ namespace Core.Repositories.Implementation
 
                     return new MediaItemsAndKeys(allMediaItems, keys);
 
-                }, new CacheSettings(CacheMinuteTypes.Medium.ToDouble(), "GetContentItemsOfSameTypeToMediaItem", contentType, contentItems.Select(x => x.GetCacheKey()), language, assetFields.Select(x => x.FieldGuid.ToString()).Join("|")));
+                }, new CacheSettings(CacheMinuteTypes.Medium.ToDouble(), "GetContentItemsOfSameTypeToMediaItem", contentType, contentItems.Select(x => x.GetCacheKey()).StringJoin("|"), language, assetFields.Select(x => x.FieldGuid.ToString()).Join("|")));
 
                 // Add dependencies to the cache scope
                 var builder = _cacheDependencyBuilderFactory.Create()
