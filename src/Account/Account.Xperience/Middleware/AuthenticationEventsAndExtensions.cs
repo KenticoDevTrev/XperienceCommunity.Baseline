@@ -77,9 +77,11 @@ namespace Microsoft.AspNetCore.Builder
             })
                 .AddDefaultTokenProviders()
                 .AddUserStore<ApplicationUserStore<TUser>>()
-                .AddRoleStore<ApplicationRoleStore<ApplicationRole>>()
+                .AddRoleStore<ApplicationRoleStore<TRole>>()
                 .AddUserManager<UserManager<TUser>>()
+                .AddRoleManager<RoleManager<TRole>>()
                 .AddSignInManager<SignInManager<TUser>>();
+
 
             // Get default 
             var googleAuth = builder.Configuration.GetSection("Authentication:Google");

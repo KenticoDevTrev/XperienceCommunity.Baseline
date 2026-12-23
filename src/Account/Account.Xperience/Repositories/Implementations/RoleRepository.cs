@@ -2,6 +2,7 @@
 using CMS.ContentEngine;
 using CMS.DataEngine;
 using CMS.Helpers;
+using CMS.Membership;
 using CMS.Websites.Routing;
 using Kentico.Membership;
 using Microsoft.AspNetCore.Identity;
@@ -10,16 +11,14 @@ namespace Account.Repositories.Implementations
 {
     public class RoleRepository<TUser, TRole>(IRoleStore<TRole> roleStore,
                                 IWebsiteChannelContext websiteChannelContext,
-                                IInfoProvider<TagInfo> tagInfoProvider,
+                                IInfoProvider<MemberRoleInfo> memberRoleInfoProvider,
                                 IProgressiveCache progressiveCache,
-                                IUserRoleStore<TUser> userRoleStore,
                                 IUserStore<TUser> userStore) : IRoleRepository where TUser : ApplicationUser, new() where TRole : ApplicationRole, new()
     {
         private readonly IRoleStore<TRole> _roleStore = roleStore;
         private readonly IWebsiteChannelContext _websiteChannelContext = websiteChannelContext;
-        private readonly IInfoProvider<TagInfo> _tagInfoProvider = tagInfoProvider;
+        private readonly IInfoProvider<MemberRoleInfo> _memberRoleInfoProvider = memberRoleInfoProvider;
         private readonly IProgressiveCache _progressiveCache = progressiveCache;
-        private readonly IUserRoleStore<TUser> _userRoleStore = userRoleStore;
         private readonly IUserStore<TUser> _userStore = userStore;
 
         public async Task<Result<RoleItem>> GetRoleAsync(string roleName, string siteName)
@@ -30,23 +29,23 @@ namespace Account.Repositories.Implementations
             }
 
             // get guid and other info from it
-            if ((await TagIdToInfo()).TryGetValue(role.Id, out var tagInfo)) {
-                return new RoleItem(_websiteChannelContext.WebsiteChannelID.ToObjectIdentity(), role.Id, tagInfo.TagTitle, tagInfo.TagName.Normalize(), tagInfo.TagGUID);
+            if ((await MemberRoleIdToInfo()).TryGetValue(role.Id, out var tagInfo)) {
+                return new RoleItem(_websiteChannelContext.WebsiteChannelID.ToObjectIdentity(), role.Id, tagInfo.MemberRoleDisplayName, tagInfo.MemberRoleName.Normalize(), tagInfo.MemberRoleGUID);
             } else {
                 return new RoleItem(_websiteChannelContext.WebsiteChannelID.ToObjectIdentity(), role.Id, role.Name ?? roleName, role.NormalizedName ?? roleName, Guid.Empty);
             }
         }
 
-        public async Task<Dictionary<int, TagInfo>> TagIdToInfo()
+        public async Task<Dictionary<int, MemberRoleInfo>> MemberRoleIdToInfo()
         {
             return await _progressiveCache.LoadAsync(async cs => {
                 if (cs.Cached) {
                     cs.CacheDependency = CacheHelper.GetCacheDependency($"{TagInfo.OBJECT_TYPE}|all");
                 }
-                return (await _tagInfoProvider.Get()
+                return (await _memberRoleInfoProvider.Get()
                 .GetEnumerableTypedResultAsync())
-                .ToDictionary(key => key.TagID, value => value);
-            }, new CacheSettings(CacheMinuteTypes.Long.ToDouble(), "GetTagIdToInfo"));
+                .ToDictionary(key => key.MemberRoleID, value => value);
+            }, new CacheSettings(CacheMinuteTypes.Long.ToDouble(), "MemberRoleIdToInfo"));
         }
 
         /// <summary>
@@ -68,7 +67,19 @@ namespace Account.Repositories.Implementations
             if(user == null) {
                 return false;
             }
-            return await _userRoleStore.IsInRoleAsync(user, roleName, CancellationToken.None);
+            // get roles
+            var roles = await _progressiveCache.LoadAsync(async cs => {
+                if (cs.Cached) {
+                    cs.CacheDependency = CacheHelper.GetCacheDependency($"{MemberRoleMemberInfo.OBJECT_TYPE}|all");
+                }
+                return (await _memberRoleInfoProvider.Get()
+                .Source(x => x.InnerJoin<MemberRoleMemberInfo>(nameof(MemberRoleInfo.MemberRoleID), nameof(MemberRoleMemberInfo.MemberRoleMemberMemberRoleID)))
+                .WhereEquals(nameof(MemberRoleMemberInfo.MemberRoleMemberMemberID), userID)
+                .Columns(nameof(MemberRoleInfo.MemberRoleName))
+                .GetEnumerableTypedResultAsync()).Select(x => x.MemberRoleName);
+            }, new CacheSettings(CacheMinuteTypes.Medium.ToDouble(), "RoleRepository", nameof(UserInRoleAsync), userID));
+
+            return roles.Contains(roleName, StringComparer.OrdinalIgnoreCase);
         }
     }
 }
