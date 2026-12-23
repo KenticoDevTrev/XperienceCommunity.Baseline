@@ -28,6 +28,21 @@ namespace Microsoft.AspNetCore.Builder
 
     {
 
+        public static WebApplicationBuilder AddBaselineAccountRcl(this WebApplicationBuilder builder, BaselineAccountOptions baselineOptions) 
+        {
+            // Register installer and options
+            builder.Services.AddSingleton(baselineOptions)
+                .AddSingleton<BaselineAccountModuleInstaller>();
+
+            // Register Validators from Fluent Validation
+            builder.Services.AddScoped<IValidator<BasicUser>, BasicUserValidator>()
+                .AddScoped<IValidator<ForgottenPasswordResetViewModel>, ForgottenPasswordResetViewModelValidator>()
+                .AddScoped<IValidator<RegistrationViewModel>, RegistrationViewModelValidator>()
+                .AddScoped<IValidator<ResetPasswordViewModel>, ResetPasswordValidator>();
+
+            return builder;
+        }
+
         public static IMvcBuilder AddControllersWithViewsWithKenticoAuthorization(this IServiceCollection services)
         {
             return services.AddControllersWithViews(options => {
