@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <WarningsAsErrors>Nullable</WarningsAsErrors>
@@ -10,16 +10,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="XperienceCommunity.Baseline.Account.Models" Version="2.8.2" />
-    <PackageReference Include="XperienceCommunity.Baseline.Core.Models" Version="2.8.2" />
-    <PackageReference Include="XperienceCommunity.Baseline.Localization.Models" Version="2.8.2" />
-    <PackageReference Include="XperienceCommunity.Baseline.Navigation.Models" Version="2.8.2" />
-    <PackageReference Include="XperienceCommunity.Baseline.Search.Models" Version="2.8.2" />
-    <PackageReference Include="XperienceCommunity.Baseline.TabbedPages.Models" Version="2.8.2" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <ProjectReference Include="..\Site.UniversalModels\Site.UniversalModels.csproj" />
+    <PackageReference Include="XperienceCommunity.Baseline.Core.Generic.Models" Version="3.1.0" />
+    <PackageReference Include="XperienceCommunity.Baseline.Navigation.Generic.Models" Version="3.1.0" />
   </ItemGroup>
 
 </Project>

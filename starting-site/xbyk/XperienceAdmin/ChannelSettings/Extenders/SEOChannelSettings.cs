@@ -11,6 +11,7 @@ using Kentico.Xperience.Admin.Websites.FormAnnotations;
 using XperienceCommunity.ChannelSettings.Attributes;
 using Kentico.Xperience.Admin.Base.FormAnnotations.Internal;
 using Site.Models.ChannelSettings;
+using CMS.Core;
 
 // MODIFICATION INSTRUCTIONS
 // Update the slug, uiPageType (to your custom class below), and name
@@ -28,9 +29,10 @@ namespace XperienceCommunity.ChannelSettings.Admin
                                                                      IFormDataBinder formDataBinder,
                                                                      IChannelCustomSettingsRepository customChannelSettingsRepository,
                                                                      IChannelSettingsInternalHelper channelCustomSettingsInfoHandler,
-                                                                     IInfoProvider<ChannelInfo> channelInfoProvider) 
+                                                                     IInfoProvider<ChannelInfo> channelInfoProvider,
+                                                                     IEventLogService eventLogService) 
         // Change type below to your settings
-        : ChannelCustomSettingsPage<SEOChannelSettingsFormAnnotated>(formItemCollectionProvider, formDataBinder, customChannelSettingsRepository, channelCustomSettingsInfoHandler, channelInfoProvider)
+        : ChannelCustomSettingsPage<SEOChannelSettingsFormAnnotated>(formItemCollectionProvider, formDataBinder, customChannelSettingsRepository, channelCustomSettingsInfoHandler, channelInfoProvider, eventLogService)
     {
     }
 

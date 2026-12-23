@@ -25,12 +25,8 @@ using MVC.Repositories.Implementations;
 using Core;
 using Core.Middleware;
 
-// Core used libraries
-using XperienceCommunity.MemberRoles.Models;
-
 // BASELINE CUSTOMIZATION - Account - Added Usings
 using Account.Models;
-using Account.Admin.Xperience.Models;
 
 // BASELINE CUSTOMIZATION - Navigation - Added Usings
 using Navigation.Repositories;
@@ -42,7 +38,6 @@ using Generic;
 
 // BASELINE CUSTOMIZATION - Search - Add below
 using Search.Features.Search;
-using Search.Library.Xperience.Lucene.IndexStrategies;
 using Account.Features.Account.Confirmation;
 using Account.Features.Account.ForgotPassword;
 using Account.Features.Account.ForgottenPasswordReset;
@@ -55,6 +50,7 @@ using Navigation.Features.PartialNavigation;
 using XperienceCommunity.ImageProcessing;
 using Navigation.Services;
 using MVC.Services.Implementation;
+using Search.IndexStrategies;
 
 
 // BASELINE CUSTOMIZATION - Account - Add this to edit Channel Settings
@@ -474,7 +470,7 @@ namespace MVC.Configuration
         /// <typeparam name="TUser"></typeparam>
         /// <typeparam name="TRole"></typeparam>
         /// <param name="builder"></param>
-        public static void AddStandardKenticoIdentity<TUser, TRole>(WebApplicationBuilder builder) where TUser : ApplicationUser, new() where TRole : TagApplicationUserRole, new()
+        public static void AddStandardKenticoIdentity<TUser, TRole>(WebApplicationBuilder builder) where TUser : ApplicationUser, new() where TRole : ApplicationRole, new()
         {
             // Adds and configures ASP.NET Identity for the application
             // XperienceCommunity.MemberRoles, make sure Role is TagApplicationUserRole or an inherited member here
@@ -493,8 +489,10 @@ namespace MVC.Configuration
                 options.Password.RequiredUniqueChars = 3;
             })
                 .AddUserStore<ApplicationUserStore<TUser>>()
-                .AddMemberRolesStores<TUser, TRole>() // XperienceCommunity.MemberRoles
+                .AddUserStore<ApplicationUserStore<TUser>>()
+                .AddRoleStore<ApplicationRoleStore<TRole>>()
                 .AddUserManager<UserManager<TUser>>()
+                .AddRoleManager<RoleManager<TRole>>()
                 .AddSignInManager<SignInManager<TUser>>();
 
             // Adds authorization support to the app
@@ -535,7 +533,7 @@ namespace MVC.Configuration
         /// Use this if using the Baseline Account Module to hook up Member Roles, Authorization, and Logins
         /// </summary>
         /// <param name="builder"></param>
-        public static void AddBaselineAccountIdentity<TUser, TRole>(WebApplicationBuilder builder) where TUser : ApplicationUser, new() where TRole : TagApplicationUserRole, new()
+        public static void AddBaselineAccountIdentity<TUser, TRole>(WebApplicationBuilder builder) where TUser : ApplicationUser, new() where TRole : ApplicationRole, new()
         {
             // If you wish to hook up the various Microsoft.AspNetCore.Authentication types (Facebook, Google, MicrosoftAccount, Twitter),
             // please see this documentation https://learn.microsoft.com/en-us/aspnet/core/security/authentication/social/?view=aspnetcore-8.0&tabs=visual-studio and update your AppSettings.json with the IDs

@@ -1,0 +1,39 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <WarningsAsErrors>Nullable</WarningsAsErrors>
+    <AssemblyName>$(MSBuildProjectName)</AssemblyName>
+    <RootNamespace>Site</RootNamespace>
+    <AddRazorSupportForMvc>true</AddRazorSupportForMvc>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Kentico.Xperience.WebApp" Version="32.0.2" />
+    <PackageReference Include="XperienceCommunity.Baseline.Core.Xperience" Version="3.1.0" />
+    <PackageReference Include="XperienceCommunity.Baseline.Account.Xperience" Version="3.1.0" />
+    <PackageReference Include="XperienceCommunity.Baseline.Localization.Xperience" Version="3.1.0" />
+    <PackageReference Include="XperienceCommunity.Baseline.Navigation.Xperience" Version="3.1.0" />
+    <PackageReference Include="XperienceCommunity.Baseline.Search.Xperience.Lucene" Version="3.1.0" />
+    <PackageReference Include="XperienceCommunity.Baseline.TabbedPages.Xperience" Version="3.1.0" />
+    <PackageReference Include="XperienceCommunity.DevTools.PageBuilderTagHelpers" Version="1.0.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Classes\" />
+    <Folder Include="ReusableFieldSchemas\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Site.Models\Site.Models.csproj" />
+  </ItemGroup>
+
+
+
+</Project>

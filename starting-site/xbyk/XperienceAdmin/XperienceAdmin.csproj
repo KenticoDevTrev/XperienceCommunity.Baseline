@@ -1,7 +1,7 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk.Razor">
 
   <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <WarningsAsErrors>Nullable</WarningsAsErrors>
@@ -18,19 +18,16 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Kentico.Xperience.Admin" Version="30.5.4" />
-    <PackageReference Include="XperienceCommunity.Baseline.Account.Admin.Xperience" Version="2.8.2" />
-    <PackageReference Include="XperienceCommunity.Baseline.Core.Admin.Xperience" Version="2.8.2" />
-    <PackageReference Include="XperienceCommunity.Baseline.Localization.Admin.Xperience" Version="2.8.2" />
-    <PackageReference Include="XperienceCommunity.Baseline.Navigation.Admin.Xperience" Version="2.8.2" />
-    <PackageReference Include="XperienceCommunity.Baseline.Search.Admin.Xperience" Version="2.8.2" />
-    <PackageReference Include="XperienceCommunity.Baseline.Search.Admin.Xperience.Lucene" Version="2.8.2" />
-    <PackageReference Include="XperienceCommunity.Baseline.TabbedPages.Admin.Xperience" Version="2.8.2" />
+    <PackageReference Include="Kentico.Xperience.Admin" Version="32.0.2" />
+    <PackageReference Include="XperienceCommunity.Baseline.Account.Xperience.Admin" Version="3.1.0" />
+    <PackageReference Include="XperienceCommunity.Baseline.Core.Xperience.Admin" Version="3.1.0" />
+    <PackageReference Include="XperienceCommunity.Baseline.Localization.Xperience.Admin" Version="3.1.0" />
+    <PackageReference Include="XperienceCommunity.Baseline.Navigation.Xperience.Admin" Version="3.1.0" />
+    <PackageReference Include="XperienceCommunity.Baseline.Search.Xperience.Lucene.Admin" Version="3.1.0" />
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Site.UniversalModels\Site.UniversalModels.csproj" />
-    <ProjectReference Include="..\XperienceModels\XperienceModels.csproj" />
+    <ProjectReference Include="..\Site.Components\Site.Xperience.csproj" />
   </ItemGroup>
 
   <ItemGroup>
