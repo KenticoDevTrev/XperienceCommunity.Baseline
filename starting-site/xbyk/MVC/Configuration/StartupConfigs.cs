@@ -356,18 +356,6 @@ namespace MVC.Configuration
             // builder.Services.AddMVCCaching() added in AddCoreBaseline()
             builder.Services.AddMVCCachingAutoDependencyInjectionByAttribute();
 
-            // Optional - Add up IUrlHelper if you wish to use it
-            builder.Services.AddSingleton<IActionContextAccessor, ActionContextAccessor>();
-            builder.Services.AddScoped(x => {
-                var actionContext = x.GetRequiredService<IActionContextAccessor>().ActionContext;
-                if (actionContext == null) {
-                    // Should never really occur
-                    return new UrlHelper(new ActionContext());
-                }
-                var factory = x.GetRequiredService<IUrlHelperFactory>();
-                return factory.GetUrlHelper(actionContext);
-            });
-
             // Page Builder context
             builder.Services.AddPageBuilderContext();
 

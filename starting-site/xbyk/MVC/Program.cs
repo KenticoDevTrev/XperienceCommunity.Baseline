@@ -1,11 +1,11 @@
 ﻿using CMS.Base;
+using Kentico.Membership;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using MVC;
 using MVC.Configuration;
 using MVC.Resources;
-using XperienceCommunity.MemberRoles.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -46,10 +46,10 @@ StartupConfigs.AddBaselineSearch(builder);
 
 // BASELINE CUSTOMIZATION - Account - CHOOSE EITHER STANDARD OR BASELINE FOR AUTHENTICATION, NOT BOTH
 // Standard Kentico Account
-// StartupConfigs.AddStandardKenticoIdentity<ApplicationUserBaseline, TagApplicationUserRole>(builder);
+// StartupConfigs.AddStandardKenticoIdentity<ApplicationUserBaseline, ApplicationRole>(builder);
 // OR
 // Baseline Account
-StartupConfigs.AddBaselineAccountIdentity<ApplicationUserBaseline, TagApplicationUserRole>(builder);
+StartupConfigs.AddBaselineAccountIdentity<ApplicationUserBaseline, ApplicationRole>(builder);
 
 // Baseline.Navigation
 StartupConfigs.AddBaselineNavigation(builder);

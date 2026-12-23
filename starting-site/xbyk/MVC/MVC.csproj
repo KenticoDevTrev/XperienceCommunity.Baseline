@@ -23,7 +23,7 @@
     <None Include="Features\HttpErrors\Error500.cshtml" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\Site.Components\Site.Xperience.csproj" />
+    <ProjectReference Include="..\Site.Xperience\Site.Xperience.csproj" />
     <ProjectReference Include="..\XperienceAdmin\XperienceAdmin.csproj" />
   </ItemGroup>
   <ItemGroup>

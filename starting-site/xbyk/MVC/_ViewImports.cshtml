@@ -29,24 +29,22 @@
 @inject IUrlResolver UrlResolver
 @inject IPageContextRepository PageContextRepository
 @inject IPageIdentityFactory PageIdentityFactory
-@addTagHelper *, XperienceCommunity.Baseline.Core.RCL
-@addTagHelper *, XperienceCommunity.Baseline.Core.RCL.Xperience
+@addTagHelper *, XperienceCommunity.Baseline.Core.Generic
+@addTagHelper *, XperienceCommunity.Baseline.Core.Xperience
 
 @* BASELINE CUSTOMIZATION - Navigation *@
-@addTagHelper *, XperienceCommunity.Baseline.Navigation.RCL
-@addTagHelper *, XperienceCommunity.Baseline.Navigation.RCL.Xperience
+@addTagHelper *, XperienceCommunity.Baseline.Navigation.Generic
+@addTagHelper *, XperienceCommunity.Baseline.Navigation.Xperience
 
 @* BASELINE CUSTOMIZATION - Account *@
-@addTagHelper *, XperienceCommunity.Baseline.Account.RCL
-@addTagHelper *, XperienceCommunity.Baseline.Account.RCL.Xperience
+@addTagHelper *, XperienceCommunity.Baseline.Account.Generic
+@addTagHelper *, XperienceCommunity.Baseline.Account.Xperience
 
 @* BASELINE CUSTOMIZATION - Search *@
-@addTagHelper *, XperienceCommunity.Baseline.Search.RCL
-@addTagHelper *, XperienceCommunity.Baseline.Search.RCL.Xperience
+@addTagHelper *, XperienceCommunity.Baseline.Search.Xperience.Generic
 
 @* BASELINE CUSTOMIZATION - TabbedPages *@
-@addTagHelper *, XperienceCommunity.Baseline.TabbedPages.RCL
-@addTagHelper *, XperienceCommunity.Baseline.TabbedPages.RCL.Xperience
+@addTagHelper *, XperienceCommunity.Baseline.TabbedPages.Xperience
 
 @* MVC Caching *@
 @using MVCCaching
@@ -67,4 +65,4 @@
 
 @*  Site Tag Helpers and Components *@
 @addTagHelper *, MVC
-@addTagHelper *, Site.Components
+@addTagHelper *, Site.Xperience

@@ -19,7 +19,6 @@ global using Core.Services;
 global using Core.Models;
 global using Core.Extensions;
 global using Core.Enums;
-global using Core.Interfaces;
 
 // Can optionally add other Global usings here from other modules
 

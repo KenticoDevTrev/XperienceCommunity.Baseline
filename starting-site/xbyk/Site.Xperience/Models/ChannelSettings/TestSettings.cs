@@ -1,6 +1,6 @@
 ﻿using XperienceCommunity.ChannelSettings.Attributes;
 
-namespace XperienceCommunity.ChannelSettings.Models
+namespace Site.Models.ChannelSettings
 {
     /// <summary>
     /// Kentico "Agnostic" Version of the settings

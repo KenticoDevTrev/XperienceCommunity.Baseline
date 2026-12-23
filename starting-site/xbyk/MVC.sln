@@ -6,13 +6,11 @@ MinimumVisualStudioVersion = 15.0.26124.0
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "RepoNotes", "RepoNotes", "{CA588846-ED19-4936-959C-D6BA7B9C05F8}"
 	ProjectSection(SolutionItems) = preProject
 		..\.gitignore = ..\.gitignore
-		RepoNotes\GlobalUsing.KX13.cs = RepoNotes\GlobalUsing.KX13.cs
-		RepoNotes\_ViewImports.KX13.cshtml = RepoNotes\_ViewImports.KX13.cshtml
 	EndProjectSection
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Site.Models", "Site.Models\Site.Models.csproj", "{C327E680-D537-4F89-8174-390F365FC27B}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Site.Xperience", "Site.Components\Site.Xperience.csproj", "{920DB2DC-DDB2-45FD-8A02-0E0CCE94D4D8}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Site.Xperience", "Site.Xperience\Site.Xperience.csproj", "{920DB2DC-DDB2-45FD-8A02-0E0CCE94D4D8}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MVC", "MVC\MVC.csproj", "{26370D58-3ECE-4D1F-9740-37AD65BB3598}"
 EndProject

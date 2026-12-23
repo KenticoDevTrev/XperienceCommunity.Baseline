@@ -16,13 +16,13 @@
 
   <ItemGroup>
     <PackageReference Include="Kentico.Xperience.WebApp" Version="32.0.2" />
-    <PackageReference Include="XperienceCommunity.Baseline.Core.Xperience" Version="3.1.0" />
-    <PackageReference Include="XperienceCommunity.Baseline.Account.Xperience" Version="3.1.0" />
-    <PackageReference Include="XperienceCommunity.Baseline.Localization.Xperience" Version="3.1.0" />
-    <PackageReference Include="XperienceCommunity.Baseline.Navigation.Xperience" Version="3.1.0" />
-    <PackageReference Include="XperienceCommunity.Baseline.Search.Xperience.Lucene" Version="3.1.0" />
-    <PackageReference Include="XperienceCommunity.Baseline.TabbedPages.Xperience" Version="3.1.0" />
-    <PackageReference Include="XperienceCommunity.DevTools.PageBuilderTagHelpers" Version="1.0.3" />
+    <PackageReference Include="XperienceCommunity.Baseline.Core.Xperience" Version="3.1.1" />
+    <PackageReference Include="XperienceCommunity.Baseline.Account.Xperience" Version="3.1.1" />
+    <PackageReference Include="XperienceCommunity.Baseline.Localization.Xperience" Version="3.1.1" />
+    <PackageReference Include="XperienceCommunity.Baseline.Navigation.Xperience" Version="3.1.1" />
+    <PackageReference Include="XperienceCommunity.Baseline.Search.Xperience.Lucene" Version="3.1.1" />
+    <PackageReference Include="XperienceCommunity.Baseline.TabbedPages.Xperience" Version="3.1.1" />
+    <PackageReference Include="XperienceCommunity.DevTools.PageBuilderTagHelpers" Version="2.0.0" />
   </ItemGroup>
 
   <ItemGroup>

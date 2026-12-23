@@ -19,19 +19,19 @@
 
   <ItemGroup>
     <PackageReference Include="Kentico.Xperience.Admin" Version="32.0.2" />
-    <PackageReference Include="XperienceCommunity.Baseline.Account.Xperience.Admin" Version="3.1.0" />
-    <PackageReference Include="XperienceCommunity.Baseline.Core.Xperience.Admin" Version="3.1.0" />
-    <PackageReference Include="XperienceCommunity.Baseline.Localization.Xperience.Admin" Version="3.1.0" />
-    <PackageReference Include="XperienceCommunity.Baseline.Navigation.Xperience.Admin" Version="3.1.0" />
-    <PackageReference Include="XperienceCommunity.Baseline.Search.Xperience.Lucene.Admin" Version="3.1.0" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <ProjectReference Include="..\Site.Components\Site.Xperience.csproj" />
+    <PackageReference Include="XperienceCommunity.Baseline.Account.Xperience.Admin" Version="3.1.1" />
+    <PackageReference Include="XperienceCommunity.Baseline.Core.Xperience.Admin" Version="3.1.1" />
+    <PackageReference Include="XperienceCommunity.Baseline.Localization.Xperience.Admin" Version="3.1.1" />
+    <PackageReference Include="XperienceCommunity.Baseline.Navigation.Xperience.Admin" Version="3.1.1" />
+    <PackageReference Include="XperienceCommunity.Baseline.Search.Xperience.Lucene.Admin" Version="3.1.1" />
   </ItemGroup>
 
   <ItemGroup>
     <EmbeddedResource Include="FroalaEditorConfigurations\CustomEditorConfiguration.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Site.Xperience\Site.Xperience.csproj" />
   </ItemGroup>
 
 </Project>

@@ -1,16 +1,13 @@
 ﻿using CMS.ContentEngine;
 using CMS.DataEngine;
-using XperienceCommunity.ChannelSettings.Admin;
 using XperienceCommunity.ChannelSettings.Repositories;
 using Kentico.Xperience.Admin.Base;
 using Kentico.Xperience.Admin.Base.Forms;
 using XperienceCommunity.ChannelSettings.Admin.UI.ChannelCustomSettings;
-using XperienceCommunity.ChannelSettings.Models;
 using Kentico.Xperience.Admin.Base.FormAnnotations;
-using Kentico.Xperience.Admin.Websites.FormAnnotations;
-using XperienceCommunity.ChannelSettings.Attributes;
-using Kentico.Xperience.Admin.Base.FormAnnotations.Internal;
 using CMS.Core;
+using Admin.ChannelSettings.Extenders;
+using Site.Models.ChannelSettings;
 
 // MODIFICATION INSTRUCTIONS
 // Update the slug, uiPageType (to your custom class below), and name
@@ -22,7 +19,7 @@ using CMS.Core;
     name: "Custom settings",
     templateName: TemplateNames.EDIT,
     order: UIPageOrder.NoOrder)]
-namespace XperienceCommunity.ChannelSettings.Admin
+namespace Admin.ChannelSettings.Extenders
 {
     public class TestChannelCustomSettingsExtender(Kentico.Xperience.Admin.Base.Forms.Internal.IFormItemCollectionProvider formItemCollectionProvider,
                                                                      IFormDataBinder formDataBinder,
