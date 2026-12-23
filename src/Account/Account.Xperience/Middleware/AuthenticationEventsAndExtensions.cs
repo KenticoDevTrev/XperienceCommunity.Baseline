@@ -1,8 +1,5 @@
-﻿using Account.Repositories;
-using Account.Repositories.Implementations;
-using Account.Services;
+﻿using Account.Repositories.Implementations;
 using Account.Services.Implementations;
-using Core.Models;
 using Kentico.Membership;
 using Kentico.Web.Mvc;
 using Microsoft.AspNetCore.Authentication;
@@ -12,17 +9,14 @@ using Microsoft.AspNetCore.Authentication.Google;
 using Microsoft.AspNetCore.Authentication.MicrosoftAccount;
 using Microsoft.AspNetCore.Authentication.OAuth;
 using Microsoft.AspNetCore.Authentication.Twitter;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.ViewFeatures;
 using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using XperienceCommunity.Authorization;
-using XperienceCommunity.MemberRoles.Models;
 
+#pragma warning disable IDE0130 // Namespace does not match folder structure
 namespace Microsoft.AspNetCore.Builder
+#pragma warning restore IDE0130 // Namespace does not match folder structure
 {
     public static class AuthenticationServiceExtensions
 
@@ -49,7 +43,7 @@ namespace Microsoft.AspNetCore.Builder
             Action<TwitterOptions>? twitterOauthOptions = null,
             Action<MicrosoftAccountOptions>? microsoftOauthOptions = null)
             where TUser : ApplicationUser, new()
-            where TRole : TagApplicationUserRole, new()
+            where TRole : ApplicationRole, new()
         {
             // Register DI
             builder.Services.AddScoped<IAccountSettingsRepository, AccountSettingsRepository>()
@@ -83,7 +77,7 @@ namespace Microsoft.AspNetCore.Builder
             })
                 .AddDefaultTokenProviders()
                 .AddUserStore<ApplicationUserStore<TUser>>()
-                .AddMemberRolesStores<TUser, TRole>() // XperienceCommunity.MemberRoles
+                .AddRoleStore<ApplicationRoleStore<ApplicationRole>>()
                 .AddUserManager<UserManager<TUser>>()
                 .AddSignInManager<SignInManager<TUser>>();
 

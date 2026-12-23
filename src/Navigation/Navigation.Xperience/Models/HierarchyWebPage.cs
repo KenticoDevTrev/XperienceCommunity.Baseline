@@ -1,9 +1,7 @@
 ﻿using CMS.Websites;
-using CSharpFunctionalExtensions;
-using MVCCaching;
 using NavigationPageType = Generic.Navigation;
 
-namespace Navigation.XbyK.Models
+namespace Navigation.Models
 {
     /// <summary>
     /// Helper to build out Hierarchy Parent-child relationships without the limit of the CMS.Document only "Children" property of the TreeNode Class
@@ -18,17 +16,17 @@ namespace Navigation.XbyK.Models
             NavPage = navigationPageType;
         }
 
-        public HierarchyWebPage(IWebPageContentQueryDataContainer otherPage)
+        public HierarchyWebPage(IWebPageFieldsSource otherPage)
         {
             OtherPage = otherPage.AsMaybe();
         }
         public Maybe<NavigationPageType> NavPage { get; set; }
-        public Maybe<IWebPageContentQueryDataContainer> OtherPage { get; set; }
+        public Maybe<IWebPageFieldsSource> OtherPage { get; set; }
         public List<HierarchyWebPage> Children { get; set; } = [];
 
         public string GetCacheKey()
         {
-            return $"ContentItemID_{NavPage.AsNullableValue()?.SystemFields.ContentItemID ?? OtherPage.AsNullableValue()?.ContentItemID ?? 0}";
+            return $"ContentItemID_{NavPage.AsNullableValue()?.SystemFields.ContentItemID ?? OtherPage.AsNullableValue()?.SystemFields.ContentItemID ?? 0}";
         }
     }
 

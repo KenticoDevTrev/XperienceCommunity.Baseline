@@ -20,7 +20,7 @@ namespace Generic
 	/// Represents a page of type <see cref="Tab"/>.
 	/// </summary>
 	[RegisterContentTypeMapping(CONTENT_TYPE_NAME)]
-	public partial class Tab : IWebPageFieldsSource, IXperienceCommunityMemberPermissionConfiguration
+	public partial class Tab : IWebPageFieldsSource
 	{
 		/// <summary>
 		/// Code name of the content type.
@@ -39,23 +39,5 @@ namespace Generic
 		/// TabName.
 		/// </summary>
 		public string TabName { get; set; }
-
-
-		/// <summary>
-		/// MemberPermissionOverride.
-		/// </summary>
-		public bool MemberPermissionOverride { get; set; }
-
-
-		/// <summary>
-		/// MemberPermissionIsSecure.
-		/// </summary>
-		public bool MemberPermissionIsSecure { get; set; }
-
-
-		/// <summary>
-		/// MemberPermissionRoleTags.
-		/// </summary>
-		public IEnumerable<TagReference> MemberPermissionRoleTags { get; set; }
 	}
 }

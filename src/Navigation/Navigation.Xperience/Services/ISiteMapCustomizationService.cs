@@ -1,4 +1,5 @@
 ﻿using CMS.ContentEngine;
+using CMS.Websites;
 using CSharpFunctionalExtensions;
 using Navigation.Models;
 
@@ -12,9 +13,9 @@ namespace Navigation.Services
         /// Return Result.Failure to bypass or let default logic apply.
         /// </summary>
         /// <param name="contentTypeCodename">The Content Type Code Name</param>
-        /// <param name="items">The Sitemap items of that type, may need to adjust the CustomizeRetrieval method so you have the columns you wish.  These may be IWebPageContentQueryDataContainer, so you can type check</param>
+        /// <param name="items">The Sitemap items of that type, may need to adjust the CustomizeRetrieval method so you have the columns you wish.  These may be IWebPageFieldsSource, so you can type check</param>
         /// <returns></returns>
-        Task<Result<IEnumerable<SitemapNode>>> CustomizeCasting(string contentTypeCodename, IEnumerable<IContentQueryDataContainer> items);
+        Task<Result<IEnumerable<SitemapNode>>> CustomizeCasting(string contentTypeCodename, IEnumerable<IContentItemFieldsSource> items);
 
         /// <summary>
         /// Overwrite to build out a list of your own SitemapNodes, will be appended during the normal ISiteMapRepository.GetSiteMapUrlSetAsync()

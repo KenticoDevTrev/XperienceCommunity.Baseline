@@ -1,28 +1,15 @@
 ﻿using CMS.ContentEngine;
+using CMS.DataEngine;
 using CMS.Helpers;
 using CMS.Websites;
-using CSharpFunctionalExtensions;
-using MVCCaching;
-using Navigation.Enums;
-using Navigation.Models;
 using CMS.Websites.Routing;
-using NavigationPageType = Generic.Navigation;
-using RelationshipsExtended;
-using XperienceCommunity.QueryExtensions.ContentItems;
-using Kentico.Content.Web.Mvc;
-using Core.Enums;
-using XperienceCommunity.RelationshipsExtended.Extensions;
-using XperienceCommunity.RelationshipsExtended.Services;
-using Navigation.XbyK.Models;
-using CMS.DataEngine;
-using Core.Models;
-using Core.Services;
-using Navigation.Services;
 using Generic;
-using Core.Repositories;
-using XperienceCommunity.MemberRoles.Services;
+using Kentico.Content.Web.Mvc;
+using Navigation.Enums;
+using Navigation.Services;
 using XperienceCommunity.ChannelSettings.Repositories;
-using System.Linq;
+using XperienceCommunity.QueryExtensions.ContentItems;
+using NavigationPageType = Generic.Navigation;
 
 namespace Navigation.Repositories.Implementations
 {
@@ -31,24 +18,26 @@ namespace Navigation.Repositories.Implementations
                                       IProgressiveCache progressiveCache,
                                       ICacheRepositoryContext cacheRepositoryContext,
                                       IWebsiteChannelContext websiteChannelContext,
-                                      IMemberAuthorizationFilter memberAuthorizationFilter,
                                       IDynamicNavigationRepository dynamicNavigationRepository,
                                       IIdentityService identityService,
                                       IContentItemLanguageMetadataRepository contentItemLanguageMetadataRepository,
                                       ICategoryCachedRepository categoryCachedRepository,
-                                      IChannelCustomSettingsRepository channelCustomSettingsRepository) : INavigationRepository, ISecondaryNavigationService
+                                      IChannelCustomSettingsRepository channelCustomSettingsRepository,
+                                      IContentRetriever contentRetriever,
+                                      IHttpContextAccessor httpContextAccessor) : INavigationRepository, ISecondaryNavigationService
     {
         private readonly IContentQueryExecutor _contentQueryExecutor = contentQueryExecutor;
         private readonly ICacheDependencyScopedBuilderFactory _cacheDependencyBuilderFactory = cacheDependencyBuilderFactory;
         private readonly IProgressiveCache _progressiveCache = progressiveCache;
         private readonly ICacheRepositoryContext _cacheRepositoryContext = cacheRepositoryContext;
         private readonly IWebsiteChannelContext _websiteChannelContext = websiteChannelContext;
-        private readonly IMemberAuthorizationFilter _memberAuthorizationFilter = memberAuthorizationFilter;
         private readonly IDynamicNavigationRepository _dynamicNavigationRepository = dynamicNavigationRepository;
         private readonly IIdentityService _identityService = identityService;
         private readonly IContentItemLanguageMetadataRepository _contentItemLanguageMetadataRepository = contentItemLanguageMetadataRepository;
         private readonly ICategoryCachedRepository _categoryCachedRepository = categoryCachedRepository;
         private readonly IChannelCustomSettingsRepository _channelCustomSettingsRepository = channelCustomSettingsRepository;
+        private readonly IContentRetriever _contentRetriever = contentRetriever;
+        private readonly IHttpContextAccessor _httpContextAccessor = httpContextAccessor;
 
         public Task<string> GetAncestorPathAsync(string path, int levels, bool levelIsRelative = true, int minAbsoluteLevel = 2)
         {
@@ -79,9 +68,10 @@ namespace Navigation.Repositories.Implementations
             return "/";
         }
 
-        public async Task<IEnumerable<NavigationItem>> FilterAndConvertIWebPageContentQueryDataContainerItems(IEnumerable<IWebPageContentQueryDataContainer> webPageContentQueryDataContainers)
+        public async Task<IEnumerable<NavigationItem>> FilterAndConvertIWebPageContentQueryDataContainerItems(IEnumerable<IWebPageFieldsSource> webPageContentQueryDataContainers)
         {
-            var filteredPageItems = await _memberAuthorizationFilter.RemoveUnauthorizedItems(webPageContentQueryDataContainers);
+            
+            var filteredPageItems = webPageContentQueryDataContainers.Where(x => x.HasAccess(_httpContextAccessor.HttpContext?.User));
 
             var hierarchy = WebPageListToHierarchyWebPagesAsync(filteredPageItems);
 
@@ -94,11 +84,11 @@ namespace Navigation.Repositories.Implementations
         {
             var navPageItems = await GetNavigationItemsAsync(navPath, navTypes ?? []);
 
-            var filteredPageItems = await _memberAuthorizationFilter.RemoveUnauthorizedItems(navPageItems.NavItems);
+            var filteredPageItems = navPageItems.NavItems.Where(x => x.HasAccess(_httpContextAccessor.HttpContext?.User));
 
             // Filter automatic items
-            var automaticItemContentWebPageGuidsAllowed = (await _memberAuthorizationFilter.RemoveUnauthorizedItems(navPageItems.LinkedPagesByWebpageGuid.Select(x => x.Value))).Select(x => x.WebPageItemGUID);
-            var filteredAutomaticItems = navPageItems.LinkedPagesByWebpageGuid.Where(x => automaticItemContentWebPageGuidsAllowed.Contains(x.Value.WebPageItemGUID)).ToDictionary();
+            var automaticItemContentWebPageGuidsAllowed = navPageItems.LinkedPagesByWebpageGuid.Where(x => x.Value.HasAccess(_httpContextAccessor.HttpContext?.User)).Select(x => x.Value.SystemFields.WebPageItemGUID);
+            var filteredAutomaticItems = navPageItems.LinkedPagesByWebpageGuid.Where(x => automaticItemContentWebPageGuidsAllowed.Contains(x.Value.SystemFields.WebPageItemGUID)).ToDictionary();
 
             var hierarchy = NavigationPageListToHierarchyWebPagesAsync(filteredPageItems);
 
@@ -119,7 +109,7 @@ namespace Navigation.Repositories.Implementations
             return await FilterAndConvertIWebPageContentQueryDataContainerItems(navItems);
         }
 
-        private async Task<List<NavigationItem>> HierarchyToNavigationItems(IEnumerable<HierarchyWebPage> navigationItems, Dictionary<Guid, IWebPageContentQueryDataContainer> filteredAutomaticItems, Dictionary<int, IEnumerable<NavigationItem>> webPageItemIDToDynamicChildren)
+        private async Task<List<NavigationItem>> HierarchyToNavigationItems(IEnumerable<HierarchyWebPage> navigationItems, Dictionary<Guid, IWebPageFieldsSource> filteredAutomaticItems, Dictionary<int, IEnumerable<NavigationItem>> webPageItemIDToDynamicChildren)
         {
             var items = new List<NavigationItem>();
             foreach (var navigationItem in navigationItems) {
@@ -137,7 +127,7 @@ namespace Navigation.Repositories.Implementations
                     if (navPage.NavigationType.Equals("automatic", StringComparison.OrdinalIgnoreCase) && navPage.NavigationWebPageItemGuid.TryGetFirst(out var automaticPageWebPageGuid)) {
                         if (filteredAutomaticItems.TryGetValue(automaticPageWebPageGuid.WebPageGuid, out var automaticItem)) {
                             try {
-                                linkText = automaticItem.GetValue<string>(nameof(IBaseMetadata.MetaData_PageName));
+                                linkText = automaticItem is IBaseMetadata baseMetadata ? baseMetadata.MetaData_PageName : automaticItem.SystemFields.WebPageItemName;
                             } catch (Exception) {
 
                             }
@@ -149,13 +139,13 @@ namespace Navigation.Repositories.Implementations
                                 }
                             }
 
-                            items.Add(new NavigationItem(linkText.GetValueOrDefault(automaticItem.ContentItemName)) {
-                                LinkHref = $"/{automaticItem.WebPageUrlPath}",
+                            items.Add(new NavigationItem(linkText.GetValueOrDefault(automaticItem.SystemFields.ContentItemName)) {
+                                LinkHref = $"/{automaticItem.SystemFields.WebPageUrlPath}",
                                 LinkContentCultureGuid = cultureGuid,
                                 LinkContentCultureID = cultureId,
-                                LinkPageID = automaticItem.WebPageItemID,
-                                LinkPageGuid = automaticItem.WebPageItemGUID,
-                                LinkPagePath = automaticItem.WebPageItemTreePath,
+                                LinkPageID = automaticItem.SystemFields.WebPageItemID,
+                                LinkPageGuid = automaticItem.SystemFields.WebPageItemGUID,
+                                LinkPagePath = automaticItem.SystemFields.WebPageItemTreePath,
                                 LinkCSSClass = navPage.NavigationLinkCSS,
                                 LinkAlt = navPage.NavigationLinkAlt,
                                 Children = children.Union(dynamicItems)
@@ -184,7 +174,7 @@ namespace Navigation.Repositories.Implementations
                 } else if (navigationItem.OtherPage.TryGetValue(out var otherPage)) {
 
                     try {
-                        linkText = otherPage.GetValue<string>(nameof(IBaseMetadata.MetaData_PageName));
+                        linkText = otherPage is IBaseMetadata baseMetaData ? baseMetaData.MetaData_PageName : otherPage.SystemFields.WebPageItemName;
                     } catch (Exception) {
 
                     }
@@ -196,13 +186,13 @@ namespace Navigation.Repositories.Implementations
                         }
                     }
 
-                    items.Add(new NavigationItem(linkText.GetValueOrDefault(otherPage.ContentItemName)) {
-                        LinkHref = $"/{otherPage.WebPageUrlPath}",
+                    items.Add(new NavigationItem(linkText.GetValueOrDefault(otherPage.SystemFields.ContentItemName)) {
+                        LinkHref = $"/{otherPage.SystemFields.WebPageUrlPath}",
                         LinkContentCultureGuid = cultureGuid,
                         LinkContentCultureID = cultureId,
-                        LinkPageID = otherPage.WebPageItemID,
-                        LinkPageGuid = otherPage.WebPageItemGUID,
-                        LinkPagePath = otherPage.WebPageItemTreePath,
+                        LinkPageID = otherPage.SystemFields.WebPageItemID,
+                        LinkPageGuid = otherPage.SystemFields.WebPageItemGUID,
+                        LinkPagePath = otherPage.SystemFields.WebPageItemTreePath,
                         Children = children
                     });
                 }
@@ -212,7 +202,7 @@ namespace Navigation.Repositories.Implementations
 
         #region "Helpers"
 
-        private async Task<IEnumerable<IWebPageContentQueryDataContainer>> GetSecondaryNavigationItemsAsync(string startingPath, PathSelectionEnum pathType = PathSelectionEnum.ChildrenOnly, IEnumerable<string>? pageTypes = null, int? maxLevel = -1, int? topNumber = -1)
+        private async Task<IEnumerable<IWebPageFieldsSource>> GetSecondaryNavigationItemsAsync(string startingPath, PathSelectionEnum pathType = PathSelectionEnum.ChildrenOnly, IEnumerable<string>? pageTypes = null, int? maxLevel = -1, int? topNumber = -1)
         {
             var topN = topNumber ?? -1;
             var nestingLevel = maxLevel ?? -1;
@@ -250,8 +240,24 @@ namespace Navigation.Repositories.Implementations
                     .Columns(nameof(DataClassInfo.ClassID))
                     .GetEnumerableTypedResultAsync())
                     .Select(x => x.ClassID)];
-                } 
+                }
 
+                var mixedPages = await _contentRetriever.RetrieveAllPages<IWebPageFieldsSource>(
+                    new RetrieveAllPagesParameters() {
+                        ChannelName = _websiteChannelContext.WebsiteChannelName,
+                        PathMatch = pathMatch,
+                        IncludeUrlPath = true,
+                        IncludeContentTypeFields = false,
+                        LanguageName = _cacheRepositoryContext.CurrentCulture(),
+                        IsForPreview = _cacheRepositoryContext.PreviewEnabled()
+                    });
+                mixedPages = mixedPages.Where(x => contentTypeIds.Count == 0 || contentTypeIds.Contains(x.SystemFields.ContentItemContentTypeID)).OrderBy(x => x.SystemFields.WebPageItemOrder);
+                if(topN > 0) {
+                    mixedPages = mixedPages.Take(topN);
+                }
+
+                return mixedPages;
+                 /*
                 // Include content type fields if there is an order or where condition as it may be part of it.
                 var navQueryBuilder = new ContentItemQueryBuilder().ForContentTypes(query => query
                             .ForWebsite(_websiteChannelContext.WebsiteChannelName, pathMatch, true)
@@ -267,7 +273,7 @@ namespace Navigation.Repositories.Implementations
                             query.OrderBy(nameof(WebPageFields.WebPageItemOrder));
                         })
                     .WithCultureContext(_cacheRepositoryContext);
-                return await _contentQueryExecutor.GetWebPageResult(navQueryBuilder, x => x, new ContentQueryExecutionOptions().WithPreviewModeContext(_cacheRepositoryContext));
+                return await _contentQueryExecutor.GetWebPageResult(navQueryBuilder, x => x, new ContentQueryExecutionOptions().WithPreviewModeContext(_cacheRepositoryContext));*/
             }, new CacheSettings(CacheMinuteTypes.VeryLong.ToDouble(), "GetSecondaryNavigationItemsAsync", _cacheRepositoryContext.GetCacheKey(), startingPath, pathType.ToString(), _websiteChannelContext.WebsiteChannelName, string.Join(",", pageTypesToSelect.GetValueOrDefault([])), nestingLevel, topN));
         }
 
@@ -301,9 +307,16 @@ namespace Navigation.Repositories.Implementations
 
                 // Retrieve related items
                 var automaticNavWebPageGuids = navItems.Where(x => x.NavigationType.Equals("automatic", StringComparison.OrdinalIgnoreCase)).SelectMany(x => x.NavigationWebPageItemGuid?.Select(x => x.WebPageGuid) ?? []);
-                var additionalItemDictionary = new Dictionary<Guid, IWebPageContentQueryDataContainer>();
+                var additionalItemDictionary = new Dictionary<Guid, IWebPageFieldsSource>();
                 additionalDependencies.WebPages(automaticNavWebPageGuids);
                 if (automaticNavWebPageGuids.Any()) {
+                    var relatedNavItems = await _contentRetriever.RetrieveAllPagesByGuids<IWebPageFieldsSource>(automaticNavWebPageGuids, new RetrieveAllPagesParameters() {
+                        ChannelName = _websiteChannelContext.WebsiteChannelName,
+                        IncludeUrlPath = true,
+                        LanguageName = _cacheRepositoryContext.CurrentCulture(),
+                        IsForPreview = _cacheRepositoryContext.PreviewEnabled()
+                    });
+                    /*
                     var automaticItemsQueryBuilder = new ContentItemQueryBuilder().ForContentTypes(query => query
                             .ForWebsite(_websiteChannelContext.WebsiteChannelName, includeUrlPath: true)
                         )
@@ -311,8 +324,8 @@ namespace Navigation.Repositories.Implementations
                             .Where(where => where.WhereIn(nameof(WebPageFields.WebPageItemGUID), automaticNavWebPageGuids))
                         )
                         .WithCultureContext(_cacheRepositoryContext);
-                    var relatedNavItems = await _contentQueryExecutor.GetWebPageResult(automaticItemsQueryBuilder, x => x, new ContentQueryExecutionOptions().WithPreviewModeContext(_cacheRepositoryContext));
-                    additionalItemDictionary = relatedNavItems.ToDictionary(key => key.WebPageItemGUID, value => value);
+                    var relatedNavItems = await _contentQueryExecutor.GetWebPageResult(automaticItemsQueryBuilder, x => x, new ContentQueryExecutionOptions().WithPreviewModeContext(_cacheRepositoryContext));*/
+                    additionalItemDictionary = relatedNavItems.ToDictionary(key => key.SystemFields.WebPageItemGUID, value => value);
                 }
 
                 if (cs.Cached) {
@@ -349,13 +362,13 @@ namespace Navigation.Repositories.Implementations
             return SetHierarchy(webPageItemIDToHierarchyWebPage);
         }
 
-        private static List<HierarchyWebPage> WebPageListToHierarchyWebPagesAsync(IEnumerable<IWebPageContentQueryDataContainer> filteredPageItems)
+        private static List<HierarchyWebPage> WebPageListToHierarchyWebPagesAsync(IEnumerable<IWebPageFieldsSource> filteredPageItems)
         {
             var webPageItemIDToHierarchyWebPage = new Dictionary<int, HierarchyWebPage>();
 
             // populate ParentNodeIDToTreeNode
             foreach (var webPageItem in filteredPageItems) {
-                webPageItemIDToHierarchyWebPage.Add(webPageItem.WebPageItemID, new HierarchyWebPage(webPageItem));
+                webPageItemIDToHierarchyWebPage.Add(webPageItem.SystemFields.WebPageItemID, new HierarchyWebPage(webPageItem));
             }
             return SetHierarchy(webPageItemIDToHierarchyWebPage);
         }
@@ -367,7 +380,7 @@ namespace Navigation.Repositories.Implementations
             // Populate the Children of the TypedResults
             foreach (var webPageItemKey in webPageItemIDToHierarchyWebPage.Keys) {
                 var webPageItem = webPageItemIDToHierarchyWebPage[webPageItemKey];
-                var parentWebPageItemID = webPageItem.NavPage.AsNullableValue()?.SystemFields.WebPageItemParentID ?? webPageItem.OtherPage.AsNullableValue()?.WebPageItemParentID ?? 0;
+                var parentWebPageItemID = webPageItem.NavPage.AsNullableValue()?.SystemFields.WebPageItemParentID ?? webPageItem.OtherPage.AsNullableValue()?.SystemFields.WebPageItemParentID ?? 0;
                 // If parent exists, add as child, otherwise add to top level
                 if (webPageItemIDToHierarchyWebPage.TryGetValue(parentWebPageItemID, out HierarchyWebPage? value)) {
                     value.Children.Add(webPageItem);
@@ -402,7 +415,7 @@ namespace Navigation.Repositories.Implementations
 
             return path;
         }
-        private record NavItemsAndJoinedDocs(IEnumerable<NavigationPageType> NavItems, Dictionary<Guid, IWebPageContentQueryDataContainer> LinkedPagesByWebpageGuid, Dictionary<int, IEnumerable<NavigationItem>> WebPageItemIDToDynamicChildren);
+        private record NavItemsAndJoinedDocs(IEnumerable<NavigationPageType> NavItems, Dictionary<Guid, IWebPageFieldsSource> LinkedPagesByWebpageGuid, Dictionary<int, IEnumerable<NavigationItem>> WebPageItemIDToDynamicChildren);
 
 
 

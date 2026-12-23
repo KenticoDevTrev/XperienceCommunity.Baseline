@@ -6,15 +6,15 @@ using Core.Enums;
 using Core.Models;
 using Core.Services;
 using Generic;
+using Kentico.Content.Web.Mvc;
 using Kentico.Xperience.Lucene.Core.Indexing;
 using Lucene.Net.Documents;
 using Lucene.Net.Documents.Extensions;
 using MVCCaching;
 using Search.WebCrawler;
 using System.Data;
-using XperienceCommunity.MemberRoles;
 
-namespace Search.Library.Xperience.Lucene.IndexStrategies
+namespace Search.IndexStrategies
 {
     public class BaselineBaseMetadataIndexingStrategy(
         IContentQueryExecutor queryExecutor,
@@ -23,7 +23,8 @@ namespace Search.Library.Xperience.Lucene.IndexStrategies
         IMetaDataWebPageDataContainerConverter metaDataWebPageDataContainerConverter,
         BaselineSearchLuceneWebCrawlerService baselineSearchLuceneWebCrawlerService,
         BaselineSearchLuceneWebScraperSanitizer baselineSearchLuceneWebScraperSanitizer,
-        IInfoProvider<TagInfo> tagInfoProvider
+        IInfoProvider<TagInfo> tagInfoProvider,
+        IContentRetriever contentRetriever
         ) : DefaultLuceneIndexingStrategy
     {
         private readonly IContentQueryExecutor _queryExecutor = queryExecutor;
@@ -33,13 +34,12 @@ namespace Search.Library.Xperience.Lucene.IndexStrategies
         private readonly BaselineSearchLuceneWebCrawlerService _baselineSearchLuceneWebCrawlerService = baselineSearchLuceneWebCrawlerService;
         private readonly BaselineSearchLuceneWebScraperSanitizer _baselineSearchLuceneWebScraperSanitizer = baselineSearchLuceneWebScraperSanitizer;
         private readonly IInfoProvider<TagInfo> _tagInfoProvider = tagInfoProvider;
+        private readonly IContentRetriever _contentRetriever = contentRetriever;
         public const string CRAWLER_CONTENT_FIELD_NAME = "Content";
         
         public override async Task<Document?> MapToLuceneDocumentOrNull(IIndexEventItemModel item, LuceneDocumentMappingContext context, CancellationToken cancellationToken)
         {
             var document = new Document();
-
-            string title = string.Empty;
 
             // IIndexEventItemModel could be a reusable content item or a web page item, so we use
             // pattern matching to get access to the web page item specific type and fields
@@ -55,21 +55,16 @@ namespace Search.Library.Xperience.Lucene.IndexStrategies
                 }
 
                 // Add Authorization filtering fields so can filter results.
-                document.AddStoredField(nameof(ContentItemFields.ContentItemID), result.ContentItemID);
-                try { 
-                    var permissionObject = _contentQueryModelTypeMapper.Map<XperienceCommunityMemberPermissionConfigurationConfigurationForMapping>(result);
-                    document.AddStoredField(nameof(IXperienceCommunityMemberPermissionConfiguration.MemberPermissionOverride), permissionObject.MemberPermissionOverride.ToString());
-                    document.AddStoredField(nameof(IXperienceCommunityMemberPermissionConfiguration.MemberPermissionIsSecure), permissionObject.MemberPermissionIsSecure.ToString());
-                    if(permissionObject.MemberPermissionOverride && permissionObject.MemberPermissionRoleTags.Any()) {
-                        var tagDictionary = await GetCategoryGuidToName();
-                        document.AddStoredField(nameof(IXperienceCommunityMemberPermissionConfiguration.MemberPermissionRoleTags), permissionObject.MemberPermissionRoleTags.Where(x => tagDictionary.ContainsKey(x.Identifier)).Select(x => tagDictionary[x.Identifier]).Join(";"));
-                    }
+                document.AddStoredField(nameof(ContentItemFields.ContentItemID), result.SystemFields.ContentItemID);
+                try {
+                    document.AddStoredField(nameof(ContentItemFields.ContentItemIsSecured), result.SystemFields.ContentItemIsSecured.ToString());
+                    document.AddStoredField(nameof(ContentItemFields.ContentItemRequiredMemberRoleNames), result.SystemFields.ContentItemRequiredMemberRoleNames.StringJoin(";"));
                 } catch(Exception) {
-                    document.AddStoredField(nameof(ContentItemFields.ContentItemID), result.ContentItemID);
+                    document.AddStoredField(nameof(ContentItemFields.ContentItemIsSecured), "false");
+                    document.AddStoredField(nameof(ContentItemFields.ContentItemRequiredMemberRoleNames), string.Empty);
                 }
 
                 var additionalData = await GetAdditionalDataWebPage(indexedPage.ItemID, indexedPage.WebsiteChannelName, indexedPage.ContentTypeID, indexedPage.ContentLanguageID);
-
 
                 document.Add(new TextField(nameof(PageMetaData.Title), metadata.Title.GetValueOrDefault(additionalData?.ContentItemLanguageMetadataDisplayName ?? indexedPage.Name), Field.Store.YES));
                 var contentFromHtml = string.Empty;
@@ -108,32 +103,30 @@ namespace Search.Library.Xperience.Lucene.IndexStrategies
 
                 return document;
             }
-
+            /*
             if (item is IndexEventReusableItemModel reusablePage) {
                 // Todo, if lucene ever supports reusable content types, then will need to do parsing, maybe if it has a content asset item or something?
                 
-            }
+            }*/
             return null;
         }
 
-        private async Task<IWebPageContentQueryDataContainer?> GetBaseMetadataCached(int id, string channelName, string languageName)
+        private async Task<IWebPageFieldsSource?> GetBaseMetadataCached(int id, string channelName, string languageName)
         {
             var itemsByGuid = await _progressiveCache.LoadAsync(async cs => {
                 if (cs.Cached) {
                     cs.CacheDependency = CacheHelper.GetCacheDependency($"webpageitem|all");
                 }
 
-                var query = new ContentItemQueryBuilder().ForContentTypes(
-                    config =>
-                        config
-                            .OfReusableSchema([IBaseMetadata.REUSABLE_FIELD_SCHEMA_NAME, IXperienceCommunityMemberPermissionConfiguration.REUSABLE_FIELD_SCHEMA_NAME])
-                            .ForWebsite(channelName, includeUrlPath: true)
-                            .WithLinkedItems(2) // for metadata images
-                    )
-                    .InLanguage(languageName);
-
-                var result = await _queryExecutor.GetWebPageResult(query, x => x, new ContentQueryExecutionOptions() { ForPreview = false, IncludeSecuredItems = true });
-                return result.ToDictionary(key => key.WebPageItemID, value => value);
+                var result = await _contentRetriever.RetrievePagesOfReusableSchemas<IWebPageFieldsSource>([IBaseMetadata.REUSABLE_FIELD_SCHEMA_NAME], new RetrievePagesOfReusableSchemasParameters() {
+                    ChannelName = channelName,
+                    IncludeUrlPath = true,
+                    LinkedItemsMaxLevel = 2,
+                    LanguageName = languageName,
+                    IsForPreview = false,
+                    IncludeSecuredItems = true,
+                });
+                return result.ToDictionary(key => key.SystemFields.WebPageItemID, value => value);
 
             }, new CacheSettings(CacheMinuteTypes.Long.ToDouble(), "GetBaseMetadataCached", channelName, languageName));
 

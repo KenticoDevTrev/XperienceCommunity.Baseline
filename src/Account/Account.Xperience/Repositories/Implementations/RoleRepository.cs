@@ -1,18 +1,10 @@
-﻿using Account.Models;
-using AngleSharp.Common;
+﻿using AngleSharp.Common;
 using CMS.ContentEngine;
-using CMS.Core;
 using CMS.DataEngine;
 using CMS.Helpers;
 using CMS.Websites.Routing;
-using Core.Enums;
-using CSharpFunctionalExtensions;
 using Kentico.Membership;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.Extensions.DependencyInjection;
-using MVCCaching;
-using System.ComponentModel.Design;
-using XperienceCommunity.MemberRoles.Models;
 
 namespace Account.Repositories.Implementations
 {
@@ -21,7 +13,7 @@ namespace Account.Repositories.Implementations
                                 IInfoProvider<TagInfo> tagInfoProvider,
                                 IProgressiveCache progressiveCache,
                                 IUserRoleStore<TUser> userRoleStore,
-                                IUserStore<TUser> userStore) : IRoleRepository where TUser : ApplicationUser, new() where TRole : TagApplicationUserRole, new()
+                                IUserStore<TUser> userStore) : IRoleRepository where TUser : ApplicationUser, new() where TRole : ApplicationRole, new()
     {
         private readonly IRoleStore<TRole> _roleStore = roleStore;
         private readonly IWebsiteChannelContext _websiteChannelContext = websiteChannelContext;

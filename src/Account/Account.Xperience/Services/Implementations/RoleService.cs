@@ -1,12 +1,11 @@
 ﻿using Kentico.Membership;
 using Microsoft.AspNetCore.Identity;
-using XperienceCommunity.MemberRoles.Models;
 
 namespace Account.Services.Implementations
 {
     public class RoleService<TUser, TRole>(IRoleStore<TRole> roleStore,
                                            IUserRoleStore<TUser> userRoleStore,
-                                           IUserStore<TUser> userStore) : IRoleService where TUser : ApplicationUser, new() where TRole : TagApplicationUserRole, new()
+                                           IUserStore<TUser> userStore) : IRoleService where TUser : ApplicationUser, new() where TRole : ApplicationRole, new()
     {
         private readonly IRoleStore<TRole> _roleStore = roleStore;
         private readonly IUserRoleStore<TUser> _userRoleStore = userRoleStore;

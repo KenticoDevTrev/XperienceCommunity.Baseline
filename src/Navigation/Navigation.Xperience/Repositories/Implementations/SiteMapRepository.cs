@@ -1,14 +1,11 @@
 ﻿using CMS.ContentEngine;
-using CMS.Headless.Internal;
+using CMS.DataEngine;
+using CMS.Helpers;
 using CMS.Websites;
 using CMS.Websites.Routing;
-using Core.Repositories;
-using Core.Services;
-using CSharpFunctionalExtensions;
 using Generic;
-using Navigation.Models;
+using Kentico.Content.Web.Mvc;
 using Navigation.Services;
-using XperienceCommunity.MemberRoles.Services;
 
 namespace Navigation.Repositories.Implementations
 {
@@ -20,9 +17,10 @@ namespace Navigation.Repositories.Implementations
         ILanguageRepository languageRepository,
         IWebsiteChannelContext websiteChannelContext,
         IContentTranslationInformationRepository webpageUrlRepository,
-        IContentQueryExecutor contentQueryExecutor,
-        IMemberAuthorizationFilter memberAuthorizationFilter,
-        BaselineNavigationOptions baselineNavigationOptions) : ISiteMapRepository, ISiteMapService
+        BaselineNavigationOptions baselineNavigationOptions,
+        IContentRetriever contentRetriever,
+        IInfoProvider<DataClassInfo> dataClassInfoProvider,
+        IProgressiveCache progressiveCache) : ISiteMapRepository, ISiteMapService
     {
         private readonly IUrlResolver _urlResolver = urlResolver;
         private readonly IContentItemLanguageMetadataRepository _contentItemLanguageMetadataRepository = contentItemLanguageMetadataRepository;
@@ -32,43 +30,57 @@ namespace Navigation.Repositories.Implementations
         private readonly ILanguageRepository _languageRepository = languageRepository;
         private readonly IWebsiteChannelContext _websiteChannelContext = websiteChannelContext;
         private readonly IContentTranslationInformationRepository _webpageUrlRepository = webpageUrlRepository;
-        private readonly IContentQueryExecutor _contentQueryExecutor = contentQueryExecutor;
-        private readonly IMemberAuthorizationFilter _memberAuthorizationFilter = memberAuthorizationFilter;
         private readonly BaselineNavigationOptions _baselineNavigationOptions = baselineNavigationOptions;
+        private readonly IContentRetriever _contentRetriever = contentRetriever;
+        private readonly IInfoProvider<DataClassInfo> _dataClassInfoProvider = dataClassInfoProvider;
+        private readonly IProgressiveCache _progressiveCache = progressiveCache;
 
         public async Task<IEnumerable<SitemapNode>> GetSiteMapUrlSetAsync()
         {
             // Get anything inheriting the IBaseMetadata
-            var baseMetadataQuery = new ContentItemQueryBuilder().ForContentTypes(query => query
-                    .ForWebsite(_websiteChannelContext.WebsiteChannelName, PathMatch.Section("/"), includeUrlPath: true)
-                    .OfReusableSchema([IBaseMetadata.REUSABLE_FIELD_SCHEMA_NAME])
-                )
-                .InLanguage(_languageRepository.DefaultLanguageForWebsiteChannel(_websiteChannelContext.WebsiteChannelID).CodeName.GetValueOrDefault("en"), useLanguageFallbacks: true)
-                .Parameters(query => query
-                    .Where(where => where.WhereEmpty(nameof(IBaseMetadata.MetaData_NoIndex)).Or().WhereEquals(nameof(IBaseMetadata.MetaData_NoIndex), false))
-                );
-            var baseMetadataItems = await _contentQueryExecutor.GetWebPageResult(baseMetadataQuery, x => x, new ContentQueryExecutionOptions() { ForPreview = false, IncludeSecuredItems = true });
+            var baseMetadataWebPageItems = await _contentRetriever.RetrievePagesOfReusableSchemas<IWebPageFieldsSource>([IBaseMetadata.REUSABLE_FIELD_SCHEMA_NAME], new RetrievePagesOfReusableSchemasParameters() {
+                ChannelName = _websiteChannelContext.WebsiteChannelName,
+                PathMatch = PathMatch.Section("/"),
+                IncludeUrlPath = true,
+                LanguageName = _languageRepository.DefaultLanguageForWebsiteChannel(_websiteChannelContext.WebsiteChannelID).CodeName.GetValueOrDefault("en"),
+                UseLanguageFallbacks = true,
+            }, query =>
+            query.Where(where => where.WhereEmpty(nameof(IBaseMetadata.MetaData_NoIndex)).Or().WhereEquals(nameof(IBaseMetadata.MetaData_NoIndex), false))
+            , new RetrievalCacheSettings("GetIBaseMetadataWebPageItems", CacheMinuteTypes.Long.ToTimeSpan()));
+            
+            // Get other content items that are not these web pages
+            var baseMetadataWebPageItemContentIDs = baseMetadataWebPageItems.Select(x => x.SystemFields.ContentItemID);
+            var baseMetadataContentItems = await _contentRetriever.RetrieveContentOfReusableSchemas<IContentItemFieldsSource>([IBaseMetadata.REUSABLE_FIELD_SCHEMA_NAME], new RetrieveContentOfReusableSchemasParameters() {
+                IncludeUrlPath = true,
+                LanguageName = _languageRepository.DefaultLanguageForWebsiteChannel(_websiteChannelContext.WebsiteChannelID).CodeName.GetValueOrDefault("en"),
+                UseLanguageFallbacks = true,
+                IncludeContentTypeFields = true,
+                IncludeSecuredItems = false,
+                IsForPreview = false 
+            }, query =>
+            query.Where(where => where.WhereEmpty(nameof(IBaseMetadata.MetaData_NoIndex)).Or().WhereEquals(nameof(IBaseMetadata.MetaData_NoIndex), false)
+                .WhereNotIn(nameof(ContentItemFields.ContentItemID), baseMetadataWebPageItemContentIDs))
+            , new RetrievalCacheSettings("GetIBaseMetadataContentItems", CacheMinuteTypes.Long.ToTimeSpan()));
 
             // Also handle any Navigation Items
-            var navigationQuery = new ContentItemQueryBuilder().ForContentType(Generic.Navigation.CONTENT_TYPE_NAME, query => query
-                .ForWebsiteChannels([_websiteChannelContext.WebsiteChannelID])
-                )
-                .InLanguage(_languageRepository.DefaultLanguageForWebsiteChannel(_websiteChannelContext.WebsiteChannelID).CodeName.GetValueOrDefault("en"), useLanguageFallbacks: true);
-                
-            var navItems = await _contentQueryExecutor.GetWebPageResult(navigationQuery, x=> x, new ContentQueryExecutionOptions() { ForPreview=false, IncludeSecuredItems = true });
+            var navItems = await _contentRetriever.RetrievePagesOfContentTypes<IWebPageFieldsSource>([Generic.Navigation.CONTENT_TYPE_NAME], new RetrievePagesOfContentTypesParameters() {
+                ChannelName = _websiteChannelContext.WebsiteChannelName,
+                LanguageName = _languageRepository.DefaultLanguageForWebsiteChannel(_websiteChannelContext.WebsiteChannelID).CodeName.GetValueOrDefault("en"),
+                UseLanguageFallbacks = true
+            });
 
             // filter by public only
-            var publicItemsOnly = await _memberAuthorizationFilter.RemoveUnauthorizedItems(baseMetadataItems.Union(navItems), userIsAuthenticated: false, userRoles: []);
+            var publicItemsOnly = baseMetadataContentItems.Union(baseMetadataContentItems).Union(navItems).Where(x => x.HasAccess(null));
 
             // Finally convert
             return await ConvertToSitemapNode(publicItemsOnly, _baselineNavigationOptions.ShowPagesNotTranslatedInSitemapUrlSet);
         }
 
-        public async Task<IEnumerable<SitemapNode>> ConvertToSitemapNode(IEnumerable<IContentQueryDataContainer> contentQueryDataContainerItems, bool showPagesNotTranslatedInSitemapUrlSet)
+        public async Task<IEnumerable<SitemapNode>> ConvertToSitemapNode(IEnumerable<IContentItemFieldsSource> contentItemFieldsSource, bool showPagesNotTranslatedInSitemapUrlSet)
         {
             var nodes = new List<SitemapNode>();
-
-            foreach (var group in contentQueryDataContainerItems.GroupBy(x => x.ContentTypeName)) {
+            var contentTypeIdToName = await ContentTypeIDToName();
+            foreach (var group in contentItemFieldsSource.GroupBy(x => contentTypeIdToName[x.SystemFields.ContentItemContentTypeID])) {
                 if ((await _siteMapCustomizationService.CustomizeCasting(group.Key, group)).TryGetValue(out var sitemapNodes)) {
                     nodes.AddRange(sitemapNodes);
                 } else if (group.First() is IWebPageContentQueryDataContainer) {
@@ -79,6 +91,18 @@ namespace Navigation.Repositories.Implementations
             }
 
             return nodes;
+        }
+
+        private async Task<Dictionary<int, string>> ContentTypeIDToName()
+        {
+            return await _progressiveCache.LoadAsync(async cs => {
+                if (cs.Cached) {
+                    cs.CacheDependency = CacheHelper.GetCacheDependency($"{DataClassInfo.OBJECT_TYPE}|all");
+                }
+                return (await _dataClassInfoProvider.Get()
+                .Columns(nameof(DataClassInfo.ClassID), nameof(DataClassInfo.ClassName))
+                .GetEnumerableTypedResultAsync()).ToDictionary(key => key.ClassID, value => value.ClassName);
+            }, new CacheSettings(CacheMinuteTypes.VeryLong.ToDouble(), "ContentTypeIDToName"));
         }
 
         /// <summary>

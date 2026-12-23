@@ -30,7 +30,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\Core\Core.Xperience\Core.Xperience.csproj" />
     <ProjectReference Include="..\Account.Generic\Account.Generic.csproj" />
-    <PackageReference Include="XperienceCommunity.DevTools.Authorization.MemberRoles" Version="2.2.0" />
+    <PackageReference Include="XperienceCommunity.DevTools.Authorization.MemberRoles" Version="3.0.0" />
   </ItemGroup>
 
 </Project>

@@ -26,7 +26,6 @@
     <PackageReference Include="XperienceCommunity.ChannelSettings" Version="1.4.0" />
     <PackageReference Include="XperienceCommunity.DevTools.MVCCaching" Version="4.0.0" />
     <PackageReference Include="XperienceCommunity.DevTools.QueryExtensions" Version="5.0.0" />
-    <PackageReference Include="XperienceCommunity.MemberRoles" Version="2.7.0" />
     <PackageReference Include="XperienceCommunity.RelationshipsExtended.Core" Version="2.0.0" />
 	</ItemGroup>
 

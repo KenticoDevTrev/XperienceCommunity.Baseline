@@ -4,8 +4,6 @@ using CMS.Websites;
 using CMS.Websites.Routing;
 using Generic;
 using Kentico.Content.Web.Mvc;
-using XperienceCommunity.MemberRoles.Models;
-using XperienceCommunity.MemberRoles.Services;
 
 namespace TabbedPages.Repositories.Implementations
 {
@@ -15,17 +13,15 @@ namespace TabbedPages.Repositories.Implementations
         ICacheRepositoryContext cacheRepositoryContext,
         IContentQueryExecutor contentQueryExecutor,
         IWebsiteChannelContext websiteChannelContext,
-        IMemberPermissionConfigurationService memberPermissionConfigurationService,
-        IMemberAuthorizationFilter memberAuthorizationFilter) : ITabRepository
+        IHttpContextAccessor httpContextAccessor) : ITabRepository
     {
         private readonly IIdentityService _identityService = identityService;
         private readonly ICacheDependencyScopedBuilderFactory _cacheDependencyBuilderFactory = cacheDependencyBuilderFactory;
         private readonly IProgressiveCache _progressiveCache = progressiveCache;
         private readonly ICacheRepositoryContext _cacheRepositoryContext = cacheRepositoryContext;
         private readonly IContentQueryExecutor _contentQueryExecutor = contentQueryExecutor;
-        private readonly IMemberPermissionConfigurationService _memberPermissionConfigurationService = memberPermissionConfigurationService;
-        private readonly IMemberAuthorizationFilter _memberAuthorizationFilter = memberAuthorizationFilter;
         private readonly IWebsiteChannelContext _websiteChannelContext = websiteChannelContext;
+        private readonly IHttpContextAccessor _httpContextAccessor = httpContextAccessor;
 
         public async Task<IEnumerable<TabItem>> GetTabsAsync(TreeIdentity parentIdentity)
         {
@@ -54,20 +50,18 @@ namespace TabbedPages.Repositories.Implementations
                 if(cs.Cached) {
                     cs.CacheDependency = innerBuilder.AddKeys(builder.GetKeys()).GetCMSCacheDependency();
                 }
-
                 // Cast to DTO with permissions
-                var dtoWithPermissions = tabPages.Select(x => _memberPermissionConfigurationService.WrapGenericDTOWithMemberPermissions(new TabItem(x.TabName, x.SystemFields.WebPageItemID), x));
-                return new DTOWithDependencies<IEnumerable<DTOWithMemberPermissionConfiguration<TabItem>>>(dtoWithPermissions, additionalDependencies: [.. builder.GetKeys()]);
+                return new DTOWithDependencies<IEnumerable<Tab>>(tabPages, additionalDependencies: [.. builder.GetKeys()]);
             }, new CacheSettings(60, "GetTabs", websiteChannelName, parentWebPageID, _cacheRepositoryContext.ToCacheNameIdentifier()));
 
             // Add keys to 
             builder.AddKeys(childTabs.AdditionalDependencies);
 
             // Filter out tabs not authorized
-            var filteredTabs = await _memberAuthorizationFilter.RemoveUnauthorizedItems(childTabs.Result);
+            var filteredTabs = childTabs.Result.Where(x => x.HasAccess(_httpContextAccessor.HttpContext?.User));
 
             // return TabItems
-            return filteredTabs.Select(x => x.Model);
+            return filteredTabs.Select(x => new TabItem(x.TabName, x.SystemFields.WebPageItemID));
 
         }
     }

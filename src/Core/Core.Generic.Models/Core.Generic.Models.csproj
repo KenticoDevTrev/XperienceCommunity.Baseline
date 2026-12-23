@@ -15,7 +15,6 @@
 		<PackageReference Include="CSharpFunctionalExtensions" Version="3.7.0" />
 		<PackageReference Include="MVCCaching.Base.Core" Version="6.0.0" />
 		<PackageReference Include="XperienceCommunity.ChannelSettings.Core" Version="1.4.0" />
-		<PackageReference Include="XperienceCommunity.MemberRoles.Core" Version="2.7.0" />
 	</ItemGroup>
 
 </Project>

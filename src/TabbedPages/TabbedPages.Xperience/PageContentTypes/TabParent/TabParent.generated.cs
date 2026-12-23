@@ -20,7 +20,7 @@ namespace Generic
 	/// Represents a page of type <see cref="TabParent"/>.
 	/// </summary>
 	[RegisterContentTypeMapping(CONTENT_TYPE_NAME)]
-	public partial class TabParent : IWebPageFieldsSource, IBaseMetadata, IBaseRedirect, IXperienceCommunityMemberPermissionConfiguration
+	public partial class TabParent : IWebPageFieldsSource, IBaseMetadata, IBaseRedirect
 	{
 		/// <summary>
 		/// Code name of the content type.
@@ -99,23 +99,5 @@ namespace Generic
 		/// PageUsePermanentRedirects.
 		/// </summary>
 		public bool PageUsePermanentRedirects { get; set; }
-
-
-		/// <summary>
-		/// MemberPermissionOverride.
-		/// </summary>
-		public bool MemberPermissionOverride { get; set; }
-
-
-		/// <summary>
-		/// MemberPermissionIsSecure.
-		/// </summary>
-		public bool MemberPermissionIsSecure { get; set; }
-
-
-		/// <summary>
-		/// MemberPermissionRoleTags.
-		/// </summary>
-		public IEnumerable<TagReference> MemberPermissionRoleTags { get; set; }
 	}
 }

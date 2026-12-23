@@ -6,13 +6,11 @@ using Kentico.Xperience.Lucene.Core.Indexing;
 using Kentico.Xperience.Lucene.Core.Search;
 using Lucene.Net.Documents;
 using Lucene.Net.Search;
-using Search.Library.Xperience.Lucene.IndexStrategies;
+using Microsoft.AspNetCore.Http;
+using Search.IndexStrategies;
 using Search.Library.Xperience.Lucene.Services;
-using Search.Library.Xperience.Lucene.Services.Implementations;
 using Search.Models;
-using XperienceCommunity.MemberRoles.Interfaces;
-using XperienceCommunity.MemberRoles.Models;
-using XperienceCommunity.MemberRoles.Services;
+using System.Security.Claims;
 
 namespace Search.Repositories.Implementations
 {
@@ -20,13 +18,13 @@ namespace Search.Repositories.Implementations
         ILuceneSearchService luceneSearchService,
         IBaselineSearchLuceneCustomizations baselineSearchLuceneCustomizations,
         IEventLogService eventLogService,
-        IMemberAuthorizationFilter memberAuthorizationFilter) : ISearchRepository
+        IHttpContextAccessor httpContextAccessor) : ISearchRepository
     {
         private readonly ILuceneIndexManager _luceneIndexManager = luceneIndexManager;
         private readonly ILuceneSearchService _luceneSearchService = luceneSearchService;
         private readonly IBaselineSearchLuceneCustomizations _baselineSearchLuceneCustomizations = baselineSearchLuceneCustomizations;
         private readonly IEventLogService _eventLogService = eventLogService;
-        private readonly IMemberAuthorizationFilter _memberAuthorizationFilter = memberAuthorizationFilter;
+        private readonly IHttpContextAccessor _httpContextAccessor = httpContextAccessor;
 
         public async Task<SearchResponse> Search(string searchValue, IEnumerable<string> indexes, int page, int pageSize)
         {
@@ -39,8 +37,8 @@ namespace Search.Repositories.Implementations
         private async Task<SearchResponse> SearchInternalMultipleIndexes(string searchValue, IEnumerable<string> indexes, int page, int pageSize)
         {
             int MAX_RESULTS = 1000;
-            var combinedItems = new List<DTOWithMemberPermissionConfiguration<CombinedDocWithScoreAndIndex>>();
-            var indexDocIdKeyToDoc = new Dictionary<string, DTOWithMemberPermissionConfiguration<Document>>();
+            var combinedItems = new List<CombinedDocWithScoreAndIndexAndPermissions>();
+            var indexDocIdKeyToDoc = new Dictionary<string, Document>();
             int totalHits = 0;
             foreach (var indexName in indexes) {
                 var index = _luceneIndexManager.GetIndex(indexName);
@@ -52,7 +50,7 @@ namespace Search.Repositories.Implementations
                 combinedItems.AddRange( _luceneSearchService.UseSearcher(index, (searcher) => {
                     var results = searcher.Search(query, MAX_RESULTS);
                     totalHits += results.TotalHits;
-                    var items = new List<DTOWithMemberPermissionConfiguration<CombinedDocWithScoreAndIndex>>();
+                    var items = new List<CombinedDocWithScoreAndIndexAndPermissions>();
                     foreach(var scoreDoc in results.ScoreDocs) {
                         items.Add(ToCombinedDocWithScoreAndIndexWithPermissions(new CombinedDocWithScoreAndIndex(searcher.Doc(scoreDoc.Doc), scoreDoc, indexName)));
                     }
@@ -61,7 +59,9 @@ namespace Search.Repositories.Implementations
             }
 
             // Filter out items not authorized.
-            var authorizedSearchItems = (await _memberAuthorizationFilter.RemoveUnauthorizedItems(combinedItems)).Select(x => x.Model);
+            var userRoles = _httpContextAccessor.HttpContext?.User?.Claims.Where(x => x.Type == ClaimTypes.Role).Select(x => x.Value).ToArray() ?? [];
+            var isAuthenticated = _httpContextAccessor.HttpContext?.User?.Identity?.IsAuthenticated ?? false;
+            var authorizedSearchItems = combinedItems.Where(x => !x.IsSecure || (x.IsSecure && isAuthenticated && (!x.Roles.Any() || x.Roles.Intersect(userRoles, StringComparer.OrdinalIgnoreCase).Any()))).Select(x => x.Model);
 
             var allScoreDocs = authorizedSearchItems.OrderByDescending(x => x.ScoreDoc.Score).ToArray();
 
@@ -112,21 +112,22 @@ namespace Search.Repositories.Implementations
 
         }
 
-        private static DTOWithMemberPermissionConfiguration<CombinedDocWithScoreAndIndex> ToCombinedDocWithScoreAndIndexWithPermissions(CombinedDocWithScoreAndIndex CombinedItem)
+        private static CombinedDocWithScoreAndIndexAndPermissions ToCombinedDocWithScoreAndIndexWithPermissions(CombinedDocWithScoreAndIndex CombinedItem)
         {
             var Doc = CombinedItem.Doc;
-            return new DTOWithMemberPermissionConfiguration<CombinedDocWithScoreAndIndex>(
+            return new CombinedDocWithScoreAndIndexAndPermissions(
                 Model: CombinedItem,
-                MemberPermissionOverride: bool.TryParse(Doc.Get(nameof(IXperienceCommunityMemberPermissionConfiguration.MemberPermissionOverride)), out bool overrideValue) && overrideValue,
-                ContentID: int.TryParse(Doc.Get(nameof(ContentItemFields.ContentItemID)), out var contentItemID) ? contentItemID : 0,
-                MemberPermissionIsSecure: bool.TryParse(Doc.Get(nameof(IXperienceCommunityMemberPermissionConfiguration.MemberPermissionIsSecure)), out bool secureValue) && secureValue,
-                MemberPermissionRoleTags: (Doc.Get(nameof(IXperienceCommunityMemberPermissionConfiguration.MemberPermissionRoleTags)) ?? "").Split(";".ToCharArray(), StringSplitOptions.RemoveEmptyEntries)
+                IsSecure: bool.TryParse(Doc.Get(nameof(ContentItemFields.ContentItemIsSecured)), out bool secureValue) && secureValue,
+                Roles: (Doc.Get(nameof(ContentItemFields.ContentItemRequiredMemberRoleNames)) ?? "").Split(";".ToCharArray(), StringSplitOptions.RemoveEmptyEntries)
                 );
         }
 
         private record ScoreDocWithIndexAndPosition(ScoreDoc ScoreDoc, Document Doc, int Position, string IndexName);
 
         private record CombinedDocWithScoreAndIndex(Document Doc, ScoreDoc ScoreDoc, string IndexName);
+
+        private record CombinedDocWithScoreAndIndexAndPermissions(CombinedDocWithScoreAndIndex Model, bool IsSecure, IEnumerable<string> Roles);
+
 
         private static SearchItem MapToSearchItem(ScoreDocWithIndexAndPosition scoreDoc, Document doc, string index) => new(
             documentExtensions: string.Empty,
@@ -145,19 +146,5 @@ namespace Search.Repositories.Implementations
             IsPage = true,
             PageUrl = doc.Get(nameof(PageMetaData.CanonicalUrl)).AsNullOrWhitespaceMaybe()
         };
-
-
-        public record ScoreDocWithPositionAndPermissions(ScoreDoc ScoreDoc, int Position, string IndexName, int ContentItemID, bool CheckPermissions, bool PermissionOverride, bool IsSecure, string[] RoleTags) : IMemberPermissionConfiguration
-        {
-            public bool GetCheckPermissions() => CheckPermissions;
-
-            public int GetContentID() => ContentItemID;
-
-            public bool GetMemberPermissionIsSecure() => IsSecure;
-
-            public bool GetMemberPermissionOverride() => PermissionOverride;
-
-            public IEnumerable<string> GetMemberPermissionRoleTags() => RoleTags;
-        }
     }
 }

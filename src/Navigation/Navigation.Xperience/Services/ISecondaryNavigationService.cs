@@ -10,6 +10,6 @@ namespace Navigation.Services
         /// </summary>
         /// <param name="webPageContentQueryDataContainers"></param>
         /// <returns></returns>
-        Task<IEnumerable<NavigationItem>> FilterAndConvertIWebPageContentQueryDataContainerItems(IEnumerable<IWebPageContentQueryDataContainer> webPageContentQueryDataContainers);
+        Task<IEnumerable<NavigationItem>> FilterAndConvertIWebPageContentQueryDataContainerItems(IEnumerable<IWebPageFieldsSource> webPageContentQueryDataContainers);
     }
 }
