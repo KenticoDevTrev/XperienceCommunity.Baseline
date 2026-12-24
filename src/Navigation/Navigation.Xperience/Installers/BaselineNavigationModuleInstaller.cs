@@ -41,12 +41,6 @@ namespace Account.Installers
         private void CreateNavigationWebPage()
         {
             var contentItemCommonDataForm = FormHelper.GetFormInfo(ContentItemCommonDataInfo.OBJECT_TYPE, false);
-            var memberPermissionSchema = contentItemCommonDataForm.GetFormSchema("XperienceCommunity.MemberPermissionConfiguration");
-
-            if(memberPermissionSchema == null) {
-                _eventLogService.LogError("BaselineNavigationModuleInstaller", "MissingSchemas", eventDescription: $"Can't create Navigation page type because one of the following schemas are missing: {(memberPermissionSchema == null ? "XperienceCommunity.MemberPermissionConfiguration" : "")}");
-                return;
-            }
 
             var existingClassNavigation = DataClassInfoProvider.GetClasses().WhereEquals(nameof(DataClassInfo.ClassName), Generic.Navigation.CONTENT_TYPE_NAME)
         .GetEnumerableTypedResult().FirstOrDefault();
@@ -399,15 +393,6 @@ namespace Account.Installers
                 formInfo.UpdateFormField(nameof(NavigationType.DynamicCodeName), fieldDynamicCodeName);
             } else {
                 formInfo.AddFormItem(fieldDynamicCodeName);
-            }
-
-            // Add the schema
-            if (formInfo.GetFormSchema(memberPermissionSchema.Guid.ToString().ToLower()) == null) {
-                var baseMetaDataSchemaReference = new FormSchemaInfo() {
-                    Guid = memberPermissionSchema.Guid,
-                    Name = memberPermissionSchema.Guid.ToString()
-                };
-                formInfo.ItemsList.Add(baseMetaDataSchemaReference);
             }
 
             classNavigation.ClassFormDefinition = formInfo.GetXmlDefinition();

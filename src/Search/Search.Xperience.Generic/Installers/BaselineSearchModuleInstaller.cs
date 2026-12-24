@@ -33,10 +33,9 @@ namespace Search.Installers
             var contentItemCommonDataForm = FormHelper.GetFormInfo(ContentItemCommonDataInfo.OBJECT_TYPE, false);
             var baseMetaDataSchema = contentItemCommonDataForm.GetFormSchema("Base.Metadata");
             var redirectMetaDataSchema = contentItemCommonDataForm.GetFormSchema("Base.Redirect");
-            var memberPermissionSchema = contentItemCommonDataForm.GetFormSchema("XperienceCommunity.MemberPermissionConfiguration");
 
-            if (baseMetaDataSchema == null || redirectMetaDataSchema == null || memberPermissionSchema == null) {
-                _eventLogService.LogError("BaselineModuleInstaller", "MissingSchemas", eventDescription: $"Can't create Basic page type because one of the following schemas are missing: {(baseMetaDataSchema == null ? "Base.Metadata" : "")} {(redirectMetaDataSchema == null ? "Base.Redirect" : "")} {(memberPermissionSchema == null ? "XperienceCommunity.MemberPermissionConfiguration" : "")}");
+            if (baseMetaDataSchema == null || redirectMetaDataSchema == null) {
+                _eventLogService.LogError("BaselineModuleInstaller", "MissingSchemas", eventDescription: $"Can't create Basic page type because one of the following schemas are missing: {(baseMetaDataSchema == null ? "Base.Metadata" : "")} {(redirectMetaDataSchema == null ? "Base.Redirect" : "")}");
                 return;
             }
 
@@ -117,13 +116,6 @@ namespace Search.Installers
                     Name = redirectMetaDataSchema.Guid.ToString()
                 };
                 formInfo.ItemsList.Add(redirectMetaDataSchemaReference);
-            }
-            if (formInfo.GetFormSchema(memberPermissionSchema.Guid.ToString().ToLower()) == null) {
-                var memberPermissionSchemaReference = new FormSchemaInfo() {
-                    Guid = memberPermissionSchema.Guid,
-                    Name = memberPermissionSchema.Guid.ToString()
-                };
-                formInfo.ItemsList.Add(memberPermissionSchemaReference);
             }
 
             searchClass.ClassFormDefinition = formInfo.GetXmlDefinition();
