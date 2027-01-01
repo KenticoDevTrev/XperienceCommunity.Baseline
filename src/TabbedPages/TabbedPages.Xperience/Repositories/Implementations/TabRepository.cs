@@ -43,7 +43,7 @@ namespace TabbedPages.Repositories.Implementations
                     .Where(where => where.WhereEquals(nameof(WebPageFields.WebPageItemParentID), parentWebPageID))
                 ).WithCultureContext(_cacheRepositoryContext);
 
-                var tabPages = await _contentQueryExecutor.GetMappedWebPageResult<Tab>(webpageQuery, new ContentQueryExecutionOptions().WithPreviewModeContext(_cacheRepositoryContext));
+                var tabPages = await _contentQueryExecutor.GetMappedWebPageResult<Tab>(webpageQuery, new ContentQueryExecutionOptions() { ForPreview = _cacheRepositoryContext.PreviewEnabled(), IncludeSecuredItems = true });
 
                 innerBuilder.WebPages(tabPages);
 

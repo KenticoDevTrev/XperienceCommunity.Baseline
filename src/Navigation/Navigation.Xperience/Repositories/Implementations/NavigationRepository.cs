@@ -249,7 +249,8 @@ namespace Navigation.Repositories.Implementations
                         IncludeUrlPath = true,
                         IncludeContentTypeFields = false,
                         LanguageName = _cacheRepositoryContext.CurrentCulture(),
-                        IsForPreview = _cacheRepositoryContext.PreviewEnabled()
+                        IsForPreview = _cacheRepositoryContext.PreviewEnabled(),
+                        IncludeSecuredItems = true
                     });
                 mixedPages = mixedPages.Where(x => contentTypeIds.Count == 0 || contentTypeIds.Contains(x.SystemFields.ContentItemContentTypeID)).OrderBy(x => x.SystemFields.WebPageItemOrder);
                 if(topN > 0) {
@@ -286,7 +287,7 @@ namespace Navigation.Repositories.Implementations
                        )
                        .WithCultureContext(_cacheRepositoryContext);
 
-                var navItems = await _contentQueryExecutor.GetMappedWebPageResult<NavigationPageType>(queryBuilder, new ContentQueryExecutionOptions().WithPreviewModeContext(_cacheRepositoryContext));
+                var navItems = await _contentQueryExecutor.GetMappedWebPageResult<NavigationPageType>(queryBuilder, new ContentQueryExecutionOptions() { ForPreview = _cacheRepositoryContext.PreviewEnabled(), IncludeSecuredItems = true });
 
                 // Retrieve related items
                 var automaticNavWebPageGuids = navItems.Where(x => x.NavigationType.Equals("automatic", StringComparison.OrdinalIgnoreCase)).SelectMany(x => x.NavigationWebPageItemGuid?.Select(x => x.WebPageGuid) ?? []);
@@ -297,7 +298,8 @@ namespace Navigation.Repositories.Implementations
                         ChannelName = _websiteChannelContext.WebsiteChannelName,
                         IncludeUrlPath = true,
                         LanguageName = _cacheRepositoryContext.CurrentCulture(),
-                        IsForPreview = _cacheRepositoryContext.PreviewEnabled()
+                        IsForPreview = _cacheRepositoryContext.PreviewEnabled(),
+                        IncludeSecuredItems = true
                     });
                     additionalItemDictionary = relatedNavItems.ToDictionary(key => key.SystemFields.WebPageItemGUID, value => value);
                 }

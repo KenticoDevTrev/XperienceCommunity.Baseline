@@ -44,6 +44,8 @@ namespace Navigation.Repositories.Implementations
                 IncludeUrlPath = true,
                 LanguageName = _languageRepository.DefaultLanguageForWebsiteChannel(_websiteChannelContext.WebsiteChannelID).CodeName.GetValueOrDefault("en"),
                 UseLanguageFallbacks = true,
+                IncludeSecuredItems = false,
+                IsForPreview = false
             }, query =>
             query.Where(where => where.WhereEmpty(nameof(IBaseMetadata.MetaData_NoIndex)).Or().WhereEquals(nameof(IBaseMetadata.MetaData_NoIndex), false))
             , new RetrievalCacheSettings("GetIBaseMetadataWebPageItems", CacheMinuteTypes.Long.ToTimeSpan()));
@@ -66,11 +68,13 @@ namespace Navigation.Repositories.Implementations
             var navItems = await _contentRetriever.RetrievePagesOfContentTypes<IWebPageFieldsSource>([Generic.Navigation.CONTENT_TYPE_NAME], new RetrievePagesOfContentTypesParameters() {
                 ChannelName = _websiteChannelContext.WebsiteChannelName,
                 LanguageName = _languageRepository.DefaultLanguageForWebsiteChannel(_websiteChannelContext.WebsiteChannelID).CodeName.GetValueOrDefault("en"),
-                UseLanguageFallbacks = true
+                UseLanguageFallbacks = true,
+                IncludeSecuredItems = false,
+                IsForPreview = false
             });
 
             // filter by public only
-            var publicItemsOnly = baseMetadataContentItems.Union(baseMetadataContentItems).Union(navItems).Where(x => x.HasAccess(null));
+            var publicItemsOnly = baseMetadataWebPageItems.Union(baseMetadataContentItems).Union(navItems).Where(x => x.HasAccess(null));
 
             // Finally convert
             return await ConvertToSitemapNode(publicItemsOnly, _baselineNavigationOptions.ShowPagesNotTranslatedInSitemapUrlSet);
